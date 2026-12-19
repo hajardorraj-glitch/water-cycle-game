@@ -1,0 +1,1903 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#CFF0FF">
+<title>نور را دنبال کن!</title>
+<style>
+:root{
+  --sky-1:#CFF0FF;
+  --sky-2:#FFF1B8;
+  --ink:#1F2A6B;
+  --ink-soft:#46528F;
+  --sun:#FFC41F;
+  --sun-deep:#FF8A00;
+  --coral:#FF5C7A;
+  --mint:#43DDA0;
+  --violet:#7A5CFF;
+  --sea:#2D8CFF;
+  --line:#C3D0FF;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --sky-1:#2D3FA8; --sky-2:#7A4FD6; }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; min-height:100vh; min-height:100dvh;
+  font-family:"Vazirmatn","Vazir","IRANSans","Tahoma","Noto Naskh Arabic","Segoe UI",system-ui,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(165deg,var(--sky-1),var(--sky-2)) fixed;
+  line-height:1.6;
+}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:4px solid var(--violet);outline-offset:3px}
+.app{max-width:1000px;margin:0 auto;padding:12px 12px 48px}
+
+/* ---------- header ---------- */
+.top{
+  display:flex;align-items:center;gap:10px;
+  background:#fff;border-radius:26px;padding:8px 14px;
+  box-shadow:0 5px 0 rgba(31,42,107,.14);
+}
+.brand{flex:1;font-weight:900;font-size:18px;white-space:nowrap}
+.stars{display:flex;gap:2px;direction:ltr}
+.star{font-size:34px;line-height:1;color:#D6DDFB;transition:color .2s}
+.star.on{color:var(--sun);text-shadow:0 3px 0 #E39B00;animation:pop .6s}
+.sound{
+  min-height:46px;padding:0 14px;border-radius:16px;border:3px solid var(--line);
+  background:#fff;font-weight:800;font-size:15px;white-space:nowrap;
+}
+.sound[aria-pressed="true"]{background:#E9F4FF;border-color:var(--sea)}
+
+/* ---------- hero / start / end ---------- */
+.hero{
+  margin-top:14px;background:#fff;border-radius:34px;padding:16px;
+  display:grid;gap:16px;align-items:center;
+  box-shadow:0 8px 0 rgba(31,42,107,.14);
+}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 8px;font-weight:900}
+.hero p{margin:0 0 18px;font-size:19px;color:var(--ink-soft)}
+.hero .tiny{margin:14px 0 0;font-size:14px;color:var(--ink-soft)}
+.credit{
+  grid-column:1/-1;text-align:center;
+  background:linear-gradient(90deg,#FFF1B8,#CFF0FF);
+  border:3px solid #DCE7FF;border-radius:22px;padding:10px 14px;
+}
+.credit b{display:block;font-size:20px;font-weight:900;line-height:1.5}
+.credit span{display:block;font-size:17px;font-weight:800;color:var(--ink-soft);line-height:1.5}
+@media (min-width:820px){ .credit b{font-size:26px} .credit span{font-size:20px} }
+@media (min-width:820px){
+  .hero{grid-template-columns:1fr 1fr;padding:28px;gap:30px}
+  .hero h1{font-size:46px}
+}
+.scene-wrap{
+  background:linear-gradient(180deg,#E4F4FF,#FFF7D6);
+  border-radius:28px;padding:8px;display:grid;place-items:center;
+  border:4px solid #DCE7FF;
+}
+.scene-wrap svg{width:100%;height:auto;max-height:36vh;display:block}
+@media (min-width:820px){ .scene-wrap svg{max-height:72vh} }
+
+/* ---------- play layout ---------- */
+.stagebar{
+  margin-top:14px;display:inline-block;background:var(--ink);color:#fff;
+  font-weight:900;font-size:17px;padding:6px 18px;border-radius:999px;
+}
+.layout{display:grid;gap:14px;margin-top:10px}
+@media (min-width:820px){ .layout{grid-template-columns:5fr 6fr;align-items:start} }
+.panel{
+  background:#fff;border-radius:30px;padding:16px;
+  box-shadow:0 8px 0 rgba(31,42,107,.14);
+}
+.prompt{font-size:22px;font-weight:900;margin:0 0 4px;line-height:1.55}
+.sub{margin:0 0 14px;font-size:16px;color:var(--ink-soft)}
+
+.slots{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:5px;align-items:center;margin-bottom:12px}
+.sep{color:#8FA2F5;font-size:15px}
+.slot,.home{position:relative;aspect-ratio:1/1.4;border-radius:22px}
+.slot{border:4px dashed #8FA2F5;background:rgba(143,162,245,.12)}
+.slot .num{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;font-weight:900;color:#9FB0F7}
+.slot.ok{border:4px solid var(--mint);background:#E7FFF3}
+.slot.shake{animation:shake .45s}
+.home{background:rgba(143,162,245,.14)}
+.slot .card,.home .card{position:absolute;inset:0;height:100%}
+
+.tray.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tray.rows{display:grid;gap:12px}
+
+/* ---------- cards ---------- */
+.card{
+  display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;
+  background:#fff;border:4px solid var(--line);border-radius:22px;padding:6px;
+  box-shadow:0 5px 0 #B3C2FF;
+  transition:transform .12s,border-color .12s,background .12s;
+}
+.card:hover{border-color:var(--sea)}
+.card:active{transform:translateY(3px)}
+.card svg{width:100%;height:auto;display:block;flex:none}
+.card .cap{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:12.5px;line-height:1.5}
+@media (min-width:820px){ .card .cap{font-size:15px} }
+.tray.rows .card{display:grid;grid-template-columns:40% 1fr;align-items:center;gap:12px;padding:8px 14px 8px 8px}
+.tray.rows .card .cap{font-size:18px;justify-content:flex-start;text-align:start}
+.card.pop{animation:pop .35s}
+.card.ok{border-color:var(--mint);background:#E7FFF3;box-shadow:0 5px 0 #1FA874}
+.card.bad{border-color:var(--coral);animation:shake .45s}
+.card.off{opacity:.4;pointer-events:none;filter:grayscale(.5)}
+
+/* ---------- buttons ---------- */
+.big-btn{
+  display:block;width:100%;min-height:64px;padding:12px 20px;border:0;border-radius:22px;
+  font-size:21px;font-weight:900;color:var(--ink);background:var(--sun);
+  box-shadow:0 7px 0 #D99A00;transition:transform .1s,box-shadow .1s;
+}
+.big-btn:not(:disabled):active{transform:translateY(5px);box-shadow:0 2px 0 #D99A00}
+.big-btn.mint{background:var(--mint);box-shadow:0 7px 0 #1FA874}
+.big-btn.mint:not(:disabled):active{box-shadow:0 2px 0 #1FA874}
+.big-btn:disabled{opacity:.45;cursor:not-allowed}
+#checkBtn{margin-top:16px}
+
+/* ---------- scene ---------- */
+.lbl{font-weight:800;font-size:17px;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.halo{fill:#FFE98A;opacity:.6;transform-box:fill-box;transform-origin:center;animation:pulse 2.6s ease-in-out infinite}
+.eye-g{transform-box:fill-box;transform-origin:center}
+.lit .eye-g{animation:blink .5s 1.5s 1}
+#heroScene.lit .eye-g{animation:blinkloop 4s 1.6s infinite}
+.beam .glow{fill:none;stroke:rgba(255,196,31,.65);stroke-width:18;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+.beam .dash{fill:none;stroke:#FF8A00;stroke-width:4.5;stroke-linecap:round;stroke-dasharray:9 9;opacity:0}
+.beam.on .glow{animation:draw .7s var(--d) ease-out forwards}
+.beam.on .dash{animation:fadein .3s calc(var(--d) + .55s) forwards, march .8s calc(var(--d) + .55s) linear infinite}
+
+/* ---------- bottom sheet ---------- */
+.sheet{
+  position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(31,42,107,.38);opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s;
+}
+.sheet.show{opacity:1;visibility:visible;transition:opacity .2s}
+.sheet-card{
+  width:min(560px,100%);padding:22px 20px 26px;text-align:center;
+  border-radius:30px 30px 0 0;background:#E7FFF3;border-top:8px solid var(--mint);
+  transform:translateY(50px);transition:transform .25s;
+}
+.sheet.show .sheet-card{transform:none}
+.sheet.bad .sheet-card{background:#FFF3D6;border-top-color:var(--sun-deep)}
+.sh-emoji{font-size:56px;line-height:1.1}
+.sh-title{margin:6px 0 4px;font-size:22px;font-weight:900;line-height:1.6}
+.sh-note{margin:0 0 16px;font-size:17px;color:var(--ink-soft);line-height:1.7}
+.sh-note:empty{display:none}
+
+/* ---------- end screen ---------- */
+.end{text-align:center;justify-items:center}
+.end .big-stars{display:flex;gap:8px;direction:ltr;justify-content:center}
+.end .big-stars span{font-size:92px;line-height:1;color:var(--sun);text-shadow:0 6px 0 #E39B00;transform:scale(0)}
+.end.go .big-stars span{animation:pop .7s forwards}
+.end.go .big-stars span:nth-child(2){animation-delay:.35s}
+.end.go .big-stars span:nth-child(3){animation-delay:.7s}
+.end .btn-wrap{width:min(420px,100%)}
+#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
+#confetti i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall linear forwards}
+
+/* ---------- animations ---------- */
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+@keyframes pulse{50%{transform:scale(1.2);opacity:.85}}
+@keyframes draw{from{stroke-dashoffset:1;opacity:1}to{stroke-dashoffset:0;opacity:1}}
+@keyframes fadein{to{opacity:1}}
+@keyframes march{to{stroke-dashoffset:-18}}
+@keyframes blink{0%,100%{transform:scaleY(1)}40%{transform:scaleY(.1)}}
+@keyframes blinkloop{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .beam .glow{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<!-- shared drawings (no external files, works offline) -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#FF8A00"/>
+    </marker>
+
+    <symbol id="s-lamp" viewBox="0 0 100 100">
+      <line x1="50" y1="0" x2="50" y2="22" stroke="#1F2A6B" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="50" cy="68" r="11" fill="#FFE35C" stroke="#1F2A6B" stroke-width="3"/>
+      <path d="M27 64 L38 22 H62 L73 64 Z" fill="#FF5C7A" stroke="#1F2A6B" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M41 31 L37 54" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".65"/>
+    </symbol>
+
+    <symbol id="s-bulb" viewBox="0 0 100 100">
+      <line x1="50" y1="0" x2="50" y2="14" stroke="#1F2A6B" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="50" cy="52" r="24" fill="#FFE35C" stroke="#1F2A6B" stroke-width="3.5"/>
+      <rect x="39" y="13" width="22" height="20" rx="4" fill="#9AA5D1" stroke="#1F2A6B" stroke-width="3.5"/>
+      <path d="M42 64 V51 q4 -9 8 0 q4 -9 8 0 V64" fill="none" stroke="#FF8A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M35 47 Q36 39 43 35" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
+    </symbol>
+
+    <symbol id="s-book" viewBox="0 0 100 100">
+      <path d="M6 78 Q28 68 50 78 Q72 68 94 78 V86 Q72 76 50 86 Q28 76 6 86 Z" fill="#2D8CFF" stroke="#1F2A6B" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M10 28 Q30 18 50 28 V78 Q30 68 10 78 Z" fill="#fff" stroke="#1F2A6B" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M90 28 Q70 18 50 28 V78 Q70 68 90 78 Z" fill="#fff" stroke="#1F2A6B" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M17 41 Q29 35 43 41 M17 53 Q29 47 43 53 M17 65 Q29 59 43 65 M57 41 Q71 35 83 41 M57 53 Q71 47 83 53 M57 65 Q71 59 83 65" fill="none" stroke="#B8C4F5" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="s-apple" viewBox="0 0 100 100">
+      <path d="M50 30 C36 16 10 28 12 56 C14 80 34 92 50 86 C66 92 86 80 88 56 C90 28 64 16 50 30 Z" fill="#FF4D5E" stroke="#1F2A6B" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M50 30 Q49 18 56 8" fill="none" stroke="#7A4B2A" stroke-width="5" stroke-linecap="round"/>
+      <path d="M54 16 Q66 4 80 12 Q68 24 54 16 Z" fill="#3DDC97" stroke="#1F2A6B" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M24 52 Q25 42 33 38" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    </symbol>
+
+    <symbol id="s-eye" viewBox="0 0 100 100">
+      <path d="M4 52 Q50 8 96 52 Q50 96 4 52 Z" fill="#fff" stroke="#1F2A6B" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="50" cy="52" r="21" fill="#2D8CFF" stroke="#1F2A6B" stroke-width="3"/>
+      <circle cx="50" cy="52" r="10" fill="#1F2A6B"/>
+      <circle cx="57" cy="45" r="5" fill="#fff"/>
+      <path d="M30 31 L24 20 M50 24 L50 12 M70 31 L76 20" fill="none" stroke="#1F2A6B" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <header class="top">
+    <div class="brand">💡 نور را دنبال کن!</div>
+    <div class="stars" id="stars" aria-label="ستاره‌ها">
+      <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+    </div>
+    <button class="sound" id="soundBtn" type="button" aria-pressed="true">🔊 صدا</button>
+  </header>
+
+  <!-- start -->
+  <section id="start" class="hero">
+    <div class="credit">
+      <b>گروه آموزشی پایه سوم ابتدایی</b>
+      <span>علوم تجربی درس هفتم</span>
+    </div>
+    <div class="scene-wrap">
+      <svg id="heroScene" viewBox="0 0 340 400" role="img" aria-label="چراغ، کتاب و چشم. نور از چراغ به کتاب می‌رسد و از کتاب به چشم."></svg>
+    </div>
+    <div>
+      <h1>نور را دنبال کن!</h1>
+      <p>مسیر نور را پیدا کن تا بفهمی چرا ما اجسام را می‌بینیم.</p>
+      <button class="big-btn" id="startBtn" type="button">شروع بازی</button>
+      <p class="tiny">سه مرحله داری و هر مرحله یک ستاره دارد.</p>
+    </div>
+  </section>
+
+  <!-- play -->
+  <main id="play" hidden>
+    <div class="stagebar" id="stageLabel"></div>
+    <div class="layout">
+      <section class="scene-wrap">
+        <svg id="scene" viewBox="0 0 340 400" role="img" aria-label=""></svg>
+      </section>
+      <section class="panel" id="panel">
+        <h2 class="prompt" id="prompt"></h2>
+        <p class="sub" id="sub"></p>
+        <div class="slots" id="slots"></div>
+        <div class="tray" id="tray"></div>
+        <button class="big-btn mint" id="checkBtn" type="button">بررسی مسیر</button>
+      </section>
+    </div>
+  </main>
+
+  <!-- end -->
+  <section id="end" class="hero end" hidden>
+    <div class="big-stars" aria-hidden="true"><span>★</span><span>★</span><span>★</span></div>
+    <h1>آفرین! سه ستاره گرفتی!</h1>
+    <p>ما یک جسم را وقتی می‌بینیم که نور از آن به چشممان برسد. چراغ و لامپ خودشان نور تولید می‌کنند، ولی کتاب و سیب نور را بازمی‌تابانند.</p>
+    <div class="btn-wrap"><button class="big-btn" id="againBtn" type="button">دوباره بازی کن</button></div>
+  </section>
+</div>
+
+<!-- feedback sheet -->
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet-card" role="alertdialog" aria-labelledby="shTitle" aria-describedby="shNote">
+    <div class="sh-emoji" id="shEmoji"></div>
+    <p class="sh-title" id="shTitle"></p>
+    <p class="sh-note" id="shNote"></p>
+    <button class="big-btn" id="shBtn" type="button"></button>
+  </div>
+</div>
+<div id="confetti" aria-hidden="true"></div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  const shuffle = a => { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+
+  /* ---------- sound (optional, generated in the browser, no files) ---------- */
+  let soundOn = true, ac = null;
+  function audio() {
+    if (!soundOn) return null;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+    } catch (e) { return null; }
+    return ac;
+  }
+  function tone(f, at, dur, type, vol) {
+    const a = audio(); if (!a) return;
+    const t = a.currentTime + at, o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(a.destination);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+  const sfx = {
+    tap:  () => tone(620, 0, .09, 'triangle', .14),
+    good: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .1, .25, 'sine', .2)),
+    bad:  () => { tone(330, 0, .18, 'triangle', .18); tone(247, .17, .3, 'triangle', .18); },
+    star: () => { tone(1319, 0, .18, 'sine', .16); tone(1760, .12, .3, 'sine', .16); },
+    win:  () => [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => tone(f, i * .12, .35, 'sine', .2))
+  };
+  $('#soundBtn').addEventListener('click', () => {
+    soundOn = !soundOn;
+    const b = $('#soundBtn');
+    b.setAttribute('aria-pressed', soundOn);
+    b.textContent = soundOn ? '🔊 صدا' : '🔇 بی‌صدا';
+    sfx.tap();
+  });
+
+  /* ---------- drawing helpers ---------- */
+  const use = (id, x, y, w, h, extra = '') => `<use href="#${id}" x="${x}" y="${y}" width="${w}" height="${h}" ${extra}/>`;
+  const halo = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#FFE98A" opacity=".7"/>`;
+  const arrow = (x1, y1, x2, y2) =>
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#FFD34D" stroke-width="14" stroke-linecap="round" opacity=".65"/>` +
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#FF8A00" stroke-width="4" stroke-linecap="round" marker-end="url(#arr)"/>`;
+  const rays = (cx, cy, r1, r2, angs) => angs.map(a => {
+    const t = a * Math.PI / 180;
+    return `<line x1="${(cx + r1 * Math.cos(t)).toFixed(1)}" y1="${(cy + r1 * Math.sin(t)).toFixed(1)}" x2="${(cx + r2 * Math.cos(t)).toFixed(1)}" y2="${(cy + r2 * Math.sin(t)).toFixed(1)}" stroke="#FFB000" stroke-width="5" stroke-linecap="round"/>`;
+  }).join('');
+
+  const beam = (d, delay) =>
+    `<g class="beam" style="--d:${delay}s"><path class="glow" pathLength="1" d="${d}"/><path class="dash" d="${d}" marker-end="url(#arr)"/></g>`;
+
+  function sceneMarkup(kind) {
+    const isBulb = kind === 'bulb';
+    const src = isBulb ? use('s-bulb', 185, 15, 90, 90) : use('s-lamp', 185, 15, 90, 90);
+    const haloY = isBulb ? 62 : 76;
+    let mid = '', midName = '', beams = '';
+    if (kind === 'book')  { mid = use('s-book', 65, 150, 100, 100);  midName = 'کتاب'; }
+    if (kind === 'apple') { mid = use('s-apple', 65, 150, 100, 100); midName = 'سیب'; }
+    if (isBulb) {
+      beams = beam('M230 94 L230 326', 0);
+    } else {
+      const cx = kind === 'book' ? 156 : 152;
+      beams = beam(`M228 98 L${cx} 198`, 0) + beam(`M${cx} 205 L218 328`, 0.8);
+    }
+    const label = (x, y, t) => `<text class="lbl" x="${x}" y="${y}" text-anchor="middle">${t}</text>`;
+    return `
+      <circle class="halo" cx="230" cy="${haloY}" r="40"/>
+      ${src}
+      ${mid}
+      <g class="eye-g">${use('s-eye', 185, 295, 90, 90)}</g>
+      ${beams}
+      ${label(308, isBulb ? 68 : 80, isBulb ? 'لامپ' : 'چراغ')}
+      ${mid ? label(112, 268, midName) : ''}
+      ${label(308, 350, 'چشم')}`;
+  }
+
+  /* ---------- card pictures ---------- */
+  const ART = {
+    s1a: () => halo(80, 56, 26) + use('s-lamp', 40, 0, 80, 80) + rays(80, 54, 15, 30, [25, 55, 90, 125, 155]),
+    s1b: () => halo(126, 34, 20) + use('s-lamp', 98, 0, 56, 56) + use('s-book', 8, 52, 76, 76) + arrow(116, 52, 82, 76),
+    s1c: () => use('s-book', 6, 8, 66, 66) + use('s-eye', 88, 62, 64, 64) + arrow(68, 50, 98, 84),
+
+    s2a: () => halo(80, 26, 26) + use('s-bulb', 55, 0, 50, 50) + use('s-eye', 50, 70, 60, 60) + arrow(80, 44, 80, 84),
+    s2b: () => halo(80, 26, 26) + use('s-bulb', 55, 0, 50, 50) + use('s-eye', 50, 70, 60, 60) + arrow(80, 86, 80, 44),
+    s2c: () => halo(126, 26, 22) + use('s-bulb', 101, 0, 50, 50) + use('s-book', 6, 38, 56, 56) + use('s-eye', 98, 80, 50, 50) + arrow(112, 42, 62, 62) + arrow(60, 82, 100, 100),
+
+    s3a: () => halo(126, 38, 22) + use('s-lamp', 98, 0, 56, 56) + use('s-apple', 10, 50, 72, 72) + arrow(116, 54, 80, 80),
+    s3b: () => halo(78, 38, 22) + use('s-lamp', 50, 0, 56, 56) + use('s-eye', 48, 68, 60, 60) + use('s-apple', 112, 76, 38, 38, 'opacity=".4"') + arrow(78, 62, 78, 86),
+    s3c: () => halo(44, 82, 46) + rays(44, 81, 48, 58, [235, 270, 305]) + use('s-apple', 6, 44, 76, 76) + use('s-eye', 98, 62, 56, 56) + arrow(80, 90, 104, 90)
+  };
+
+  /* ---------- game content ---------- */
+  const WRONG = 'یک بار دیگر فکر کن؛ آیا جسم خودش نور تولید می‌کند یا نور را بازمی‌تاباند؟';
+  const RIGHT = 'آفرین! مسیر نور را درست پیدا کردی.';
+
+  const STAGES = [
+    {
+      type: 'order', scene: 'book',
+      sceneLabel: 'چراغ بالا، کتاب وسط و چشم پایین',
+      prompt: 'مسیر نور را مرتب کن!',
+      sub: 'کارت‌ها را به ترتیب درست در جاهای خالی بگذار: از چراغ تا چشم.',
+      cards: [
+        { id: 's1a', cap: 'چراغ نور می‌دهد' },
+        { id: 's1b', cap: 'نور به کتاب می‌رسد' },
+        { id: 's1c', cap: 'نور به چشم می‌رسد' }
+      ],
+      answer: ['s1a', 's1b', 's1c'],
+      note: 'چراغ نور تولید می‌کند و کتاب نور را بازمی‌تاباند.'
+    },
+    {
+      type: 'choose', scene: 'bulb',
+      sceneLabel: 'یک لامپ روشن بالا و یک چشم پایین',
+      prompt: 'لامپ روشن است. نور چطور به چشم می‌رسد؟',
+      sub: 'یکی از کارت‌ها را انتخاب کن.',
+      cards: [
+        { id: 's2a', cap: 'نور مستقیم از لامپ به چشم می‌رسد' },
+        { id: 's2b', cap: 'نور از چشم به لامپ می‌رود' },
+        { id: 's2c', cap: 'نور اول به کتاب می‌رسد، بعد به چشم' }
+      ],
+      answer: 's2a',
+      note: 'لامپ روشن خودش نور تولید می‌کند، پس نورش مستقیم به چشم می‌رسد.'
+    },
+    {
+      type: 'choose', scene: 'apple',
+      sceneLabel: 'چراغ بالا، یک سیب وسط و چشم پایین',
+      prompt: 'برای دیدن سیب، نور ابتدا باید به کجا برسد؟',
+      sub: 'یکی از کارت‌ها را انتخاب کن.',
+      cards: [
+        { id: 's3a', cap: 'به خود سیب' },
+        { id: 's3b', cap: 'به چشم من' },
+        { id: 's3c', cap: 'به هیچ‌جا؛ سیب خودش نور دارد' }
+      ],
+      answer: 's3a',
+      note: 'سیب خودش نور ندارد. نور اول به سیب می‌رسد، از آن بازمی‌تابد و به چشم ما می‌رسد.'
+    }
+  ];
+
+  /* ---------- state ---------- */
+  let stageIdx = 0, locked = false, slotEls = [], homeOf = {};
+  const scene = $('#scene'), tray = $('#tray'), slotsEl = $('#slots'), checkBtn = $('#checkBtn');
+
+  function show(id) {
+    ['start', 'play', 'end'].forEach(s => { $('#' + s).hidden = (s !== id); });
+  }
+
+  function makeCard(c) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'card'; b.dataset.id = c.id;
+    b.innerHTML = `<svg viewBox="0 0 160 130" aria-hidden="true">${ART[c.id]()}</svg><span class="cap">${c.cap}</span>`;
+    return b;
+  }
+
+  function startStage(i) {
+    stageIdx = i; locked = false; closeSheet();
+    const st = STAGES[i];
+    $('#stageLabel').textContent = `مرحله ${fa(i + 1)} از ${fa(STAGES.length)}`;
+    $('#prompt').textContent = st.prompt;
+    $('#sub').textContent = st.sub;
+    scene.classList.remove('lit');
+    scene.innerHTML = sceneMarkup(st.scene);
+    scene.setAttribute('aria-label', st.sceneLabel);
+    tray.innerHTML = ''; slotsEl.innerHTML = '';
+
+    if (st.type === 'order') {
+      slotsEl.hidden = false; checkBtn.hidden = false; checkBtn.disabled = true;
+      tray.className = 'tray cols';
+      slotEls = []; homeOf = {};
+      for (let k = 0; k < 3; k++) {
+        if (k) slotsEl.insertAdjacentHTML('beforeend', '<span class="sep" aria-hidden="true">◀</span>');
+        const s = document.createElement('div');
+        s.className = 'slot';
+        s.innerHTML = `<span class="num">${fa(k + 1)}</span>`;
+        slotsEl.appendChild(s); slotEls.push(s);
+      }
+      let order;
+      do { order = shuffle(st.cards); } while (order.every((c, k) => c.id === st.answer[k]));
+      order.forEach(c => {
+        const h = document.createElement('div'); h.className = 'home';
+        h.appendChild(makeCard(c)); tray.appendChild(h); homeOf[c.id] = h;
+      });
+    } else {
+      slotsEl.hidden = true; checkBtn.hidden = true;
+      tray.className = 'tray rows';
+      shuffle(st.cards).forEach(c => tray.appendChild(makeCard(c)));
+    }
+    show('play');
+    window.scrollTo({ top: 0 });
+  }
+
+  /* ---------- interactions ---------- */
+  $('#panel').addEventListener('click', e => {
+    const card = e.target.closest('.card');
+    if (!card || locked) return;
+    const st = STAGES[stageIdx];
+    if (st.type === 'order') {
+      const inSlot = card.closest('.slot');
+      if (inSlot) {
+        homeOf[card.dataset.id].appendChild(card);
+      } else {
+        const empty = slotEls.find(s => !s.querySelector('.card'));
+        if (!empty) return;
+        empty.appendChild(card);
+      }
+      card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
+      card.focus({ preventScroll: true });
+      sfx.tap();
+      checkBtn.disabled = !slotEls.every(s => s.querySelector('.card'));
+    } else {
+      if (card.dataset.id === st.answer) { card.classList.add('ok'); success(); }
+      else { card.classList.add('bad'); fail(() => { card.classList.remove('bad'); card.classList.add('off'); }); }
+    }
+  });
+
+  checkBtn.addEventListener('click', () => {
+    if (locked) return;
+    const st = STAGES[stageIdx];
+    const ids = slotEls.map(s => s.querySelector('.card') && s.querySelector('.card').dataset.id);
+    if (ids.some(x => !x)) return;
+    if (ids.join() === st.answer.join()) {
+      slotEls.forEach(s => s.classList.add('ok'));
+      $$('#slots .card').forEach(c => c.classList.add('ok'));
+      success();
+    } else {
+      slotEls.forEach(s => { s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake'); });
+      fail(() => {
+        slotEls.forEach(s => s.classList.remove('shake'));
+        slotEls.forEach(s => { const c = s.querySelector('.card'); if (c) homeOf[c.dataset.id].appendChild(c); });
+        checkBtn.disabled = true;
+      });
+    }
+  });
+
+  function success() {
+    locked = true;
+    const st = STAGES[stageIdx];
+    sfx.good();
+    scene.classList.add('lit');
+    $$('#scene .beam').forEach(b => b.classList.add('on'));
+    setTimeout(() => { $$('#stars .star')[stageIdx].classList.add('on'); sfx.star(); }, 900);
+    const last = stageIdx === STAGES.length - 1;
+    setTimeout(() => openSheet({
+      kind: 'good', emoji: '🌟', title: RIGHT, note: st.note,
+      btn: last ? 'ببین چند ستاره گرفتی!' : 'مرحله بعد', btnClass: 'mint',
+      onBtn: () => last ? finish() : startStage(stageIdx + 1)
+    }), 1900);
+  }
+
+  function fail(reset) {
+    locked = true;
+    sfx.bad();
+    setTimeout(() => openSheet({
+      kind: 'bad', emoji: '🤔', title: WRONG, note: '',
+      btn: 'دوباره امتحان می‌کنم', btnClass: '',
+      onBtn: () => { reset(); locked = false; }
+    }), 450);
+  }
+
+  /* ---------- bottom sheet ---------- */
+  let sheetCb = null;
+  function openSheet(o) {
+    const sh = $('#sheet');
+    sh.className = 'sheet ' + o.kind;
+    $('#shEmoji').textContent = o.emoji;
+    $('#shTitle').textContent = o.title;
+    $('#shNote').textContent = o.note;
+    const b = $('#shBtn');
+    b.textContent = o.btn;
+    b.className = 'big-btn ' + (o.btnClass || '');
+    sheetCb = o.onBtn;
+    sh.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(() => { sh.classList.add('show'); b.focus({ preventScroll: true }); });
+  }
+  function closeSheet() {
+    const sh = $('#sheet');
+    sh.classList.remove('show');
+    sh.setAttribute('aria-hidden', 'true');
+  }
+  $('#shBtn').addEventListener('click', () => {
+    const cb = sheetCb; sheetCb = null;
+    closeSheet(); sfx.tap();
+    if (cb) cb();
+  });
+
+  /* ---------- finish / restart ---------- */
+  function confetti() {
+    const box = $('#confetti');
+    const colors = ['#FFC41F', '#FF5C7A', '#43DDA0', '#2D8CFF', '#7A5CFF'];
+    for (let i = 0; i < 44; i++) {
+      const p = document.createElement('i');
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.background = colors[i % colors.length];
+      p.style.animationDuration = (2.6 + Math.random() * 2.2) + 's';
+      p.style.animationDelay = (Math.random() * 1.2) + 's';
+      box.appendChild(p);
+    }
+    setTimeout(() => { box.innerHTML = ''; }, 6500);
+  }
+  function finish() {
+    show('end');
+    const end = $('#end');
+    end.classList.remove('go'); void end.offsetWidth; end.classList.add('go');
+    sfx.win(); confetti();
+    window.scrollTo({ top: 0 });
+  }
+  function restart() {
+    $$('#stars .star').forEach(s => s.classList.remove('on'));
+    startStage(0);
+  }
+
+  $('#startBtn').addEventListener('click', () => { sfx.tap(); restart(); });
+  $('#againBtn').addEventListener('click', () => { sfx.tap(); restart(); });
+
+  /* ---------- start screen scene ---------- */
+  const hero = $('#heroScene');
+  hero.innerHTML = sceneMarkup('book');
+  hero.classList.add('lit');
+  $$('#heroScene .beam').forEach(b => b.classList.add('on'));
+})();
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#CFF0FF">
+<title>نور را دنبال کن!</title>
+<style>
+:root{
+  --sky-1:#CFF0FF;
+  --sky-2:#FFF1B8;
+  --ink:#1F2A6B;
+  --ink-soft:#46528F;
+  --sun:#FFC41F;
+  --sun-deep:#FF8A00;
+  --coral:#FF5C7A;
+  --mint:#43DDA0;
+  --violet:#7A5CFF;
+  --sea:#2D8CFF;
+  --line:#C3D0FF;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --sky-1:#2D3FA8; --sky-2:#7A4FD6; }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; min-height:100vh; min-height:100dvh;
+  font-family:"Vazirmatn","Vazir","IRANSans","Tahoma","Noto Naskh Arabic","Segoe UI",system-ui,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(165deg,var(--sky-1),var(--sky-2)) fixed;
+  line-height:1.6;
+}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:4px solid var(--violet);outline-offset:3px}
+.app{max-width:1000px;margin:0 auto;padding:12px 12px 48px}
+
+/* ---------- header ---------- */
+.top{
+  display:flex;align-items:center;gap:10px;
+  background:#fff;border-radius:26px;padding:8px 14px;
+  box-shadow:0 5px 0 rgba(31,42,107,.14);
+}
+.brand{flex:1;font-weight:900;font-size:18px;white-space:nowrap}
+.stars{display:flex;gap:2px;direction:ltr}
+.star{font-size:34px;line-height:1;color:#D6DDFB;transition:color .2s}
+.star.on{color:var(--sun);text-shadow:0 3px 0 #E39B00;animation:pop .6s}
+.sound{
+  min-height:46px;padding:0 14px;border-radius:16px;border:3px solid var(--line);
+  background:#fff;font-weight:800;font-size:15px;white-space:nowrap;
+}
+.sound[aria-pressed="true"]{background:#E9F4FF;border-color:var(--sea)}
+
+/* ---------- hero / start / end ---------- */
+.hero{
+  margin-top:14px;background:#fff;border-radius:34px;padding:16px;
+  display:grid;gap:16px;align-items:center;
+  box-shadow:0 8px 0 rgba(31,42,107,.14);
+}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 8px;font-weight:900}
+.hero p{margin:0 0 18px;font-size:19px;color:var(--ink-soft)}
+.hero .tiny{margin:14px 0 0;font-size:14px;color:var(--ink-soft)}
+.credit{
+  grid-column:1/-1;text-align:center;
+  background:linear-gradient(90deg,#FFF1B8,#CFF0FF);
+  border:3px solid #DCE7FF;border-radius:22px;padding:10px 14px;
+}
+.credit b{display:block;font-size:20px;font-weight:900;line-height:1.5}
+.credit span{display:block;font-size:17px;font-weight:800;color:var(--ink-soft);line-height:1.5}
+@media (min-width:820px){ .credit b{font-size:26px} .credit span{font-size:20px} }
+@media (min-width:820px){
+  .hero{grid-template-columns:1fr 1fr;padding:28px;gap:30px}
+  .hero h1{font-size:46px}
+}
+.scene-wrap{
+  background:linear-gradient(180deg,#E4F4FF,#FFF7D6);
+  border-radius:28px;padding:8px;display:grid;place-items:center;
+  border:4px solid #DCE7FF;
+}
+.scene-wrap svg{width:100%;height:auto;max-height:36vh;display:block}
+@media (min-width:820px){ .scene-wrap svg{max-height:72vh} }
+
+/* ---------- play layout ---------- */
+.stagebar{
+  margin-top:14px;display:inline-block;background:var(--ink);color:#fff;
+  font-weight:900;font-size:17px;padding:6px 18px;border-radius:999px;
+}
+.layout{display:grid;gap:14px;margin-top:10px}
+@media (min-width:820px){ .layout{grid-template-columns:5fr 6fr;align-items:start} }
+.panel{
+  background:#fff;border-radius:30px;padding:16px;
+  box-shadow:0 8px 0 rgba(31,42,107,.14);
+}
+.prompt{font-size:22px;font-weight:900;margin:0 0 4px;line-height:1.55}
+.sub{margin:0 0 14px;font-size:16px;color:var(--ink-soft)}
+
+.slots{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:5px;align-items:center;margin-bottom:12px}
+.sep{color:#8FA2F5;font-size:15px}
+.slot,.home{position:relative;aspect-ratio:1/1.4;border-radius:22px}
+.slot{border:4px dashed #8FA2F5;background:rgba(143,162,245,.12)}
+.slot .num{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;font-weight:900;color:#9FB0F7}
+.slot.ok{border:4px solid var(--mint);background:#E7FFF3}
+.slot.shake{animation:shake .45s}
+.home{background:rgba(143,162,245,.14)}
+.slot .card,.home .card{position:absolute;inset:0;height:100%}
+
+.tray.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tray.rows{display:grid;gap:12px}
+
+/* ---------- cards ---------- */
+.card{
+  display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;
+  background:#fff;border:4px solid var(--line);border-radius:22px;padding:6px;
+  box-shadow:0 5px 0 #B3C2FF;
+  transition:transform .12s,border-color .12s,background .12s;
+}
+.card:hover{border-color:var(--sea)}
+.card:active{transform:translateY(3px)}
+.card svg{width:100%;height:auto;display:block;flex:none}
+.card .cap{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:12.5px;line-height:1.5}
+@media (min-width:820px){ .card .cap{font-size:15px} }
+.tray.rows .card{display:grid;grid-template-columns:40% 1fr;align-items:center;gap:12px;padding:8px 14px 8px 8px}
+.tray.rows .card .cap{font-size:18px;justify-content:flex-start;text-align:start}
+.card.pop{animation:pop .35s}
+.card.ok{border-color:var(--mint);background:#E7FFF3;box-shadow:0 5px 0 #1FA874}
+.card.bad{border-color:var(--coral);animation:shake .45s}
+.card.off{opacity:.4;pointer-events:none;filter:grayscale(.5)}
+
+/* ---------- buttons ---------- */
+.big-btn{
+  display:block;width:100%;min-height:64px;padding:12px 20px;border:0;border-radius:22px;
+  font-size:21px;font-weight:900;color:var(--ink);background:var(--sun);
+  box-shadow:0 7px 0 #D99A00;transition:transform .1s,box-shadow .1s;
+}
+.big-btn:not(:disabled):active{transform:translateY(5px);box-shadow:0 2px 0 #D99A00}
+.big-btn.mint{background:var(--mint);box-shadow:0 7px 0 #1FA874}
+.big-btn.mint:not(:disabled):active{box-shadow:0 2px 0 #1FA874}
+.big-btn:disabled{opacity:.45;cursor:not-allowed}
+#checkBtn{margin-top:16px}
+
+/* ---------- scene ---------- */
+.lbl{font-weight:800;font-size:17px;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.halo{fill:#FFE98A;opacity:.6;transform-box:fill-box;transform-origin:center;animation:pulse 2.6s ease-in-out infinite}
+.eye-g{transform-box:fill-box;transform-origin:center}
+.lit .eye-g{animation:blink .5s 1.5s 1}
+#heroScene.lit .eye-g{animation:blinkloop 4s 1.6s infinite}
+.beam .glow{fill:none;stroke:rgba(255,196,31,.65);stroke-width:18;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+.beam .dash{fill:none;stroke:#FF8A00;stroke-width:4.5;stroke-linecap:round;stroke-dasharray:9 9;opacity:0}
+.beam.on .glow{animation:draw .7s var(--d) ease-out forwards}
+.beam.on .dash{animation:fadein .3s calc(var(--d) + .55s) forwards, march .8s calc(var(--d) + .55s) linear infinite}
+
+/* ---------- bottom sheet ---------- */
+.sheet{
+  position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(31,42,107,.38);opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s;
+}
+.sheet.show{opacity:1;visibility:visible;transition:opacity .2s}
+.sheet-card{
+  width:min(560px,100%);padding:22px 20px 26px;text-align:center;
+  border-radius:30px 30px 0 0;background:#E7FFF3;border-top:8px solid var(--mint);
+  transform:translateY(50px);transition:transform .25s;
+}
+.sheet.show .sheet-card{transform:none}
+.sheet.bad .sheet-card{background:#FFF3D6;border-top-color:var(--sun-deep)}
+.sh-emoji{font-size:56px;line-height:1.1}
+.sh-title{margin:6px 0 4px;font-size:22px;font-weight:900;line-height:1.6}
+.sh-note{margin:0 0 16px;font-size:17px;color:var(--ink-soft);line-height:1.7}
+.sh-note:empty{display:none}
+
+/* ---------- end screen ---------- */
+.end{text-align:center;justify-items:center}
+.end .big-stars{display:flex;gap:8px;direction:ltr;justify-content:center}
+.end .big-stars span{font-size:92px;line-height:1;color:var(--sun);text-shadow:0 6px 0 #E39B00;transform:scale(0)}
+.end.go .big-stars span{animation:pop .7s forwards}
+.end.go .big-stars span:nth-child(2){animation-delay:.35s}
+.end.go .big-stars span:nth-child(3){animation-delay:.7s}
+.end .btn-wrap{width:min(420px,100%)}
+#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
+#confetti i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall linear forwards}
+
+/* ---------- animations ---------- */
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+@keyframes pulse{50%{transform:scale(1.2);opacity:.85}}
+@keyframes draw{from{stroke-dashoffset:1;opacity:1}to{stroke-dashoffset:0;opacity:1}}
+@keyframes fadein{to{opacity:1}}
+@keyframes march{to{stroke-dashoffset:-18}}
+@keyframes blink{0%,100%{transform:scaleY(1)}40%{transform:scaleY(.1)}}
+@keyframes blinkloop{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .beam .glow{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<!-- shared drawings (no external files, works offline) -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#FF8A00"/>
+    </marker>
+
+    <symbol id="s-lamp" viewBox="0 0 100 100">
+      <line x1="50" y1="0" x2="50" y2="22" stroke="#1F2A6B" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="50" cy="68" r="11" fill="#FFE35C" stroke="#1F2A6B" stroke-width="3"/>
+      <path d="M27 64 L38 22 H62 L73 64 Z" fill="#FF5C7A" stroke="#1F2A6B" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M41 31 L37 54" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".65"/>
+    </symbol>
+
+    <symbol id="s-bulb" viewBox="0 0 100 100">
+      <line x1="50" y1="0" x2="50" y2="14" stroke="#1F2A6B" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="50" cy="52" r="24" fill="#FFE35C" stroke="#1F2A6B" stroke-width="3.5"/>
+      <rect x="39" y="13" width="22" height="20" rx="4" fill="#9AA5D1" stroke="#1F2A6B" stroke-width="3.5"/>
+      <path d="M42 64 V51 q4 -9 8 0 q4 -9 8 0 V64" fill="none" stroke="#FF8A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M35 47 Q36 39 43 35" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
+    </symbol>
+
+    <symbol id="s-book" viewBox="0 0 100 100">
+      <path d="M6 78 Q28 68 50 78 Q72 68 94 78 V86 Q72 76 50 86 Q28 76 6 86 Z" fill="#2D8CFF" stroke="#1F2A6B" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M10 28 Q30 18 50 28 V78 Q30 68 10 78 Z" fill="#fff" stroke="#1F2A6B" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M90 28 Q70 18 50 28 V78 Q70 68 90 78 Z" fill="#fff" stroke="#1F2A6B" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M17 41 Q29 35 43 41 M17 53 Q29 47 43 53 M17 65 Q29 59 43 65 M57 41 Q71 35 83 41 M57 53 Q71 47 83 53 M57 65 Q71 59 83 65" fill="none" stroke="#B8C4F5" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="s-apple" viewBox="0 0 100 100">
+      <path d="M50 30 C36 16 10 28 12 56 C14 80 34 92 50 86 C66 92 86 80 88 56 C90 28 64 16 50 30 Z" fill="#FF4D5E" stroke="#1F2A6B" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M50 30 Q49 18 56 8" fill="none" stroke="#7A4B2A" stroke-width="5" stroke-linecap="round"/>
+      <path d="M54 16 Q66 4 80 12 Q68 24 54 16 Z" fill="#3DDC97" stroke="#1F2A6B" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M24 52 Q25 42 33 38" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    </symbol>
+
+    <symbol id="s-eye" viewBox="0 0 100 100">
+      <path d="M4 52 Q50 8 96 52 Q50 96 4 52 Z" fill="#fff" stroke="#1F2A6B" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="50" cy="52" r="21" fill="#2D8CFF" stroke="#1F2A6B" stroke-width="3"/>
+      <circle cx="50" cy="52" r="10" fill="#1F2A6B"/>
+      <circle cx="57" cy="45" r="5" fill="#fff"/>
+      <path d="M30 31 L24 20 M50 24 L50 12 M70 31 L76 20" fill="none" stroke="#1F2A6B" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <header class="top">
+    <div class="brand">💡 نور را دنبال کن!</div>
+    <div class="stars" id="stars" aria-label="ستاره‌ها">
+      <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+    </div>
+    <button class="sound" id="soundBtn" type="button" aria-pressed="true">🔊 صدا</button>
+  </header>
+
+  <!-- start -->
+  <section id="start" class="hero">
+    <div class="credit">
+      <b>گروه آموزشی پایه سوم ابتدایی</b>
+      <span>علوم تجربی درس هفتم</span>
+    </div>
+    <div class="scene-wrap">
+      <svg id="heroScene" viewBox="0 0 340 400" role="img" aria-label="چراغ، کتاب و چشم. نور از چراغ به کتاب می‌رسد و از کتاب به چشم."></svg>
+    </div>
+    <div>
+      <h1>نور را دنبال کن!</h1>
+      <p>مسیر نور را پیدا کن تا بفهمی چرا ما اجسام را می‌بینیم.</p>
+      <button class="big-btn" id="startBtn" type="button">شروع بازی</button>
+      <p class="tiny">سه مرحله داری و هر مرحله یک ستاره دارد.</p>
+    </div>
+  </section>
+
+  <!-- play -->
+  <main id="play" hidden>
+    <div class="stagebar" id="stageLabel"></div>
+    <div class="layout">
+      <section class="scene-wrap">
+        <svg id="scene" viewBox="0 0 340 400" role="img" aria-label=""></svg>
+      </section>
+      <section class="panel" id="panel">
+        <h2 class="prompt" id="prompt"></h2>
+        <p class="sub" id="sub"></p>
+        <div class="slots" id="slots"></div>
+        <div class="tray" id="tray"></div>
+        <button class="big-btn mint" id="checkBtn" type="button">بررسی مسیر</button>
+      </section>
+    </div>
+  </main>
+
+  <!-- end -->
+  <section id="end" class="hero end" hidden>
+    <div class="big-stars" aria-hidden="true"><span>★</span><span>★</span><span>★</span></div>
+    <h1>آفرین! سه ستاره گرفتی!</h1>
+    <p>ما یک جسم را وقتی می‌بینیم که نور از آن به چشممان برسد. چراغ و لامپ خودشان نور تولید می‌کنند، ولی کتاب و سیب نور را بازمی‌تابانند.</p>
+    <div class="btn-wrap"><button class="big-btn" id="againBtn" type="button">دوباره بازی کن</button></div>
+  </section>
+</div>
+
+<!-- feedback sheet -->
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet-card" role="alertdialog" aria-labelledby="shTitle" aria-describedby="shNote">
+    <div class="sh-emoji" id="shEmoji"></div>
+    <p class="sh-title" id="shTitle"></p>
+    <p class="sh-note" id="shNote"></p>
+    <button class="big-btn" id="shBtn" type="button"></button>
+  </div>
+</div>
+<div id="confetti" aria-hidden="true"></div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  const shuffle = a => { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+
+  /* ---------- sound (optional, generated in the browser, no files) ---------- */
+  let soundOn = true, ac = null;
+  function audio() {
+    if (!soundOn) return null;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+    } catch (e) { return null; }
+    return ac;
+  }
+  function tone(f, at, dur, type, vol) {
+    const a = audio(); if (!a) return;
+    const t = a.currentTime + at, o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(a.destination);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+  const sfx = {
+    tap:  () => tone(620, 0, .09, 'triangle', .14),
+    good: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .1, .25, 'sine', .2)),
+    bad:  () => { tone(330, 0, .18, 'triangle', .18); tone(247, .17, .3, 'triangle', .18); },
+    star: () => { tone(1319, 0, .18, 'sine', .16); tone(1760, .12, .3, 'sine', .16); },
+    win:  () => [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => tone(f, i * .12, .35, 'sine', .2))
+  };
+  $('#soundBtn').addEventListener('click', () => {
+    soundOn = !soundOn;
+    const b = $('#soundBtn');
+    b.setAttribute('aria-pressed', soundOn);
+    b.textContent = soundOn ? '🔊 صدا' : '🔇 بی‌صدا';
+    sfx.tap();
+  });
+
+  /* ---------- drawing helpers ---------- */
+  const use = (id, x, y, w, h, extra = '') => `<use href="#${id}" x="${x}" y="${y}" width="${w}" height="${h}" ${extra}/>`;
+  const halo = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#FFE98A" opacity=".7"/>`;
+  const arrow = (x1, y1, x2, y2) =>
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#FFD34D" stroke-width="14" stroke-linecap="round" opacity=".65"/>` +
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#FF8A00" stroke-width="4" stroke-linecap="round" marker-end="url(#arr)"/>`;
+  const rays = (cx, cy, r1, r2, angs) => angs.map(a => {
+    const t = a * Math.PI / 180;
+    return `<line x1="${(cx + r1 * Math.cos(t)).toFixed(1)}" y1="${(cy + r1 * Math.sin(t)).toFixed(1)}" x2="${(cx + r2 * Math.cos(t)).toFixed(1)}" y2="${(cy + r2 * Math.sin(t)).toFixed(1)}" stroke="#FFB000" stroke-width="5" stroke-linecap="round"/>`;
+  }).join('');
+
+  const beam = (d, delay) =>
+    `<g class="beam" style="--d:${delay}s"><path class="glow" pathLength="1" d="${d}"/><path class="dash" d="${d}" marker-end="url(#arr)"/></g>`;
+
+  function sceneMarkup(kind) {
+    const isBulb = kind === 'bulb';
+    const src = isBulb ? use('s-bulb', 185, 15, 90, 90) : use('s-lamp', 185, 15, 90, 90);
+    const haloY = isBulb ? 62 : 76;
+    let mid = '', midName = '', beams = '';
+    if (kind === 'book')  { mid = use('s-book', 65, 150, 100, 100);  midName = 'کتاب'; }
+    if (kind === 'apple') { mid = use('s-apple', 65, 150, 100, 100); midName = 'سیب'; }
+    if (isBulb) {
+      beams = beam('M230 94 L230 326', 0);
+    } else {
+      const cx = kind === 'book' ? 156 : 152;
+      beams = beam(`M228 98 L${cx} 198`, 0) + beam(`M${cx} 205 L218 328`, 0.8);
+    }
+    const label = (x, y, t) => `<text class="lbl" x="${x}" y="${y}" text-anchor="middle">${t}</text>`;
+    return `
+      <circle class="halo" cx="230" cy="${haloY}" r="40"/>
+      ${src}
+      ${mid}
+      <g class="eye-g">${use('s-eye', 185, 295, 90, 90)}</g>
+      ${beams}
+      ${label(308, isBulb ? 68 : 80, isBulb ? 'لامپ' : 'چراغ')}
+      ${mid ? label(112, 268, midName) : ''}
+      ${label(308, 350, 'چشم')}`;
+  }
+
+  /* ---------- card pictures ---------- */
+  const ART = {
+    s1a: () => halo(80, 56, 26) + use('s-lamp', 40, 0, 80, 80) + rays(80, 54, 15, 30, [25, 55, 90, 125, 155]),
+    s1b: () => halo(126, 34, 20) + use('s-lamp', 98, 0, 56, 56) + use('s-book', 8, 52, 76, 76) + arrow(116, 52, 82, 76),
+    s1c: () => use('s-book', 6, 8, 66, 66) + use('s-eye', 88, 62, 64, 64) + arrow(68, 50, 98, 84),
+
+    s2a: () => halo(80, 26, 26) + use('s-bulb', 55, 0, 50, 50) + use('s-eye', 50, 70, 60, 60) + arrow(80, 44, 80, 84),
+    s2b: () => halo(80, 26, 26) + use('s-bulb', 55, 0, 50, 50) + use('s-eye', 50, 70, 60, 60) + arrow(80, 86, 80, 44),
+    s2c: () => halo(126, 26, 22) + use('s-bulb', 101, 0, 50, 50) + use('s-book', 6, 38, 56, 56) + use('s-eye', 98, 80, 50, 50) + arrow(112, 42, 62, 62) + arrow(60, 82, 100, 100),
+
+    s3a: () => halo(126, 38, 22) + use('s-lamp', 98, 0, 56, 56) + use('s-apple', 10, 50, 72, 72) + arrow(116, 54, 80, 80),
+    s3b: () => halo(78, 38, 22) + use('s-lamp', 50, 0, 56, 56) + use('s-eye', 48, 68, 60, 60) + use('s-apple', 112, 76, 38, 38, 'opacity=".4"') + arrow(78, 62, 78, 86),
+    s3c: () => halo(44, 82, 46) + rays(44, 81, 48, 58, [235, 270, 305]) + use('s-apple', 6, 44, 76, 76) + use('s-eye', 98, 62, 56, 56) + arrow(80, 90, 104, 90)
+  };
+
+  /* ---------- game content ---------- */
+  const WRONG = 'یک بار دیگر فکر کن؛ آیا جسم خودش نور تولید می‌کند یا نور را بازمی‌تاباند؟';
+  const RIGHT = 'آفرین! مسیر نور را درست پیدا کردی.';
+
+  const STAGES = [
+    {
+      type: 'order', scene: 'book',
+      sceneLabel: 'چراغ بالا، کتاب وسط و چشم پایین',
+      prompt: 'مسیر نور را مرتب کن!',
+      sub: 'کارت‌ها را به ترتیب درست در جاهای خالی بگذار: از چراغ تا چشم.',
+      cards: [
+        { id: 's1a', cap: 'چراغ نور می‌دهد' },
+        { id: 's1b', cap: 'نور به کتاب می‌رسد' },
+        { id: 's1c', cap: 'نور به چشم می‌رسد' }
+      ],
+      answer: ['s1a', 's1b', 's1c'],
+      note: 'چراغ نور تولید می‌کند و کتاب نور را بازمی‌تاباند.'
+    },
+    {
+      type: 'choose', scene: 'bulb',
+      sceneLabel: 'یک لامپ روشن بالا و یک چشم پایین',
+      prompt: 'لامپ روشن است. نور چطور به چشم می‌رسد؟',
+      sub: 'یکی از کارت‌ها را انتخاب کن.',
+      cards: [
+        { id: 's2a', cap: 'نور مستقیم از لامپ به چشم می‌رسد' },
+        { id: 's2b', cap: 'نور از چشم به لامپ می‌رود' },
+        { id: 's2c', cap: 'نور اول به کتاب می‌رسد، بعد به چشم' }
+      ],
+      answer: 's2a',
+      note: 'لامپ روشن خودش نور تولید می‌کند، پس نورش مستقیم به چشم می‌رسد.'
+    },
+    {
+      type: 'choose', scene: 'apple',
+      sceneLabel: 'چراغ بالا، یک سیب وسط و چشم پایین',
+      prompt: 'برای دیدن سیب، نور ابتدا باید به کجا برسد؟',
+      sub: 'یکی از کارت‌ها را انتخاب کن.',
+      cards: [
+        { id: 's3a', cap: 'به خود سیب' },
+        { id: 's3b', cap: 'به چشم من' },
+        { id: 's3c', cap: 'به هیچ‌جا؛ سیب خودش نور دارد' }
+      ],
+      answer: 's3a',
+      note: 'سیب خودش نور ندارد. نور اول به سیب می‌رسد، از آن بازمی‌تابد و به چشم ما می‌رسد.'
+    }
+  ];
+
+  /* ---------- state ---------- */
+  let stageIdx = 0, locked = false, slotEls = [], homeOf = {};
+  const scene = $('#scene'), tray = $('#tray'), slotsEl = $('#slots'), checkBtn = $('#checkBtn');
+
+  function show(id) {
+    ['start', 'play', 'end'].forEach(s => { $('#' + s).hidden = (s !== id); });
+  }
+
+  function makeCard(c) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'card'; b.dataset.id = c.id;
+    b.innerHTML = `<svg viewBox="0 0 160 130" aria-hidden="true">${ART[c.id]()}</svg><span class="cap">${c.cap}</span>`;
+    return b;
+  }
+
+  function startStage(i) {
+    stageIdx = i; locked = false; closeSheet();
+    const st = STAGES[i];
+    $('#stageLabel').textContent = `مرحله ${fa(i + 1)} از ${fa(STAGES.length)}`;
+    $('#prompt').textContent = st.prompt;
+    $('#sub').textContent = st.sub;
+    scene.classList.remove('lit');
+    scene.innerHTML = sceneMarkup(st.scene);
+    scene.setAttribute('aria-label', st.sceneLabel);
+    tray.innerHTML = ''; slotsEl.innerHTML = '';
+
+    if (st.type === 'order') {
+      slotsEl.hidden = false; checkBtn.hidden = false; checkBtn.disabled = true;
+      tray.className = 'tray cols';
+      slotEls = []; homeOf = {};
+      for (let k = 0; k < 3; k++) {
+        if (k) slotsEl.insertAdjacentHTML('beforeend', '<span class="sep" aria-hidden="true">◀</span>');
+        const s = document.createElement('div');
+        s.className = 'slot';
+        s.innerHTML = `<span class="num">${fa(k + 1)}</span>`;
+        slotsEl.appendChild(s); slotEls.push(s);
+      }
+      let order;
+      do { order = shuffle(st.cards); } while (order.every((c, k) => c.id === st.answer[k]));
+      order.forEach(c => {
+        const h = document.createElement('div'); h.className = 'home';
+        h.appendChild(makeCard(c)); tray.appendChild(h); homeOf[c.id] = h;
+      });
+    } else {
+      slotsEl.hidden = true; checkBtn.hidden = true;
+      tray.className = 'tray rows';
+      shuffle(st.cards).forEach(c => tray.appendChild(makeCard(c)));
+    }
+    show('play');
+    window.scrollTo({ top: 0 });
+  }
+
+  /* ---------- interactions ---------- */
+  $('#panel').addEventListener('click', e => {
+    const card = e.target.closest('.card');
+    if (!card || locked) return;
+    const st = STAGES[stageIdx];
+    if (st.type === 'order') {
+      const inSlot = card.closest('.slot');
+      if (inSlot) {
+        homeOf[card.dataset.id].appendChild(card);
+      } else {
+        const empty = slotEls.find(s => !s.querySelector('.card'));
+        if (!empty) return;
+        empty.appendChild(card);
+      }
+      card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
+      card.focus({ preventScroll: true });
+      sfx.tap();
+      checkBtn.disabled = !slotEls.every(s => s.querySelector('.card'));
+    } else {
+      if (card.dataset.id === st.answer) { card.classList.add('ok'); success(); }
+      else { card.classList.add('bad'); fail(() => { card.classList.remove('bad'); card.classList.add('off'); }); }
+    }
+  });
+
+  checkBtn.addEventListener('click', () => {
+    if (locked) return;
+    const st = STAGES[stageIdx];
+    const ids = slotEls.map(s => s.querySelector('.card') && s.querySelector('.card').dataset.id);
+    if (ids.some(x => !x)) return;
+    if (ids.join() === st.answer.join()) {
+      slotEls.forEach(s => s.classList.add('ok'));
+      $$('#slots .card').forEach(c => c.classList.add('ok'));
+      success();
+    } else {
+      slotEls.forEach(s => { s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake'); });
+      fail(() => {
+        slotEls.forEach(s => s.classList.remove('shake'));
+        slotEls.forEach(s => { const c = s.querySelector('.card'); if (c) homeOf[c.dataset.id].appendChild(c); });
+        checkBtn.disabled = true;
+      });
+    }
+  });
+
+  function success() {
+    locked = true;
+    const st = STAGES[stageIdx];
+    sfx.good();
+    scene.classList.add('lit');
+    $$('#scene .beam').forEach(b => b.classList.add('on'));
+    setTimeout(() => { $$('#stars .star')[stageIdx].classList.add('on'); sfx.star(); }, 900);
+    const last = stageIdx === STAGES.length - 1;
+    setTimeout(() => openSheet({
+      kind: 'good', emoji: '🌟', title: RIGHT, note: st.note,
+      btn: last ? 'ببین چند ستاره گرفتی!' : 'مرحله بعد', btnClass: 'mint',
+      onBtn: () => last ? finish() : startStage(stageIdx + 1)
+    }), 1900);
+  }
+
+  function fail(reset) {
+    locked = true;
+    sfx.bad();
+    setTimeout(() => openSheet({
+      kind: 'bad', emoji: '🤔', title: WRONG, note: '',
+      btn: 'دوباره امتحان می‌کنم', btnClass: '',
+      onBtn: () => { reset(); locked = false; }
+    }), 450);
+  }
+
+  /* ---------- bottom sheet ---------- */
+  let sheetCb = null;
+  function openSheet(o) {
+    const sh = $('#sheet');
+    sh.className = 'sheet ' + o.kind;
+    $('#shEmoji').textContent = o.emoji;
+    $('#shTitle').textContent = o.title;
+    $('#shNote').textContent = o.note;
+    const b = $('#shBtn');
+    b.textContent = o.btn;
+    b.className = 'big-btn ' + (o.btnClass || '');
+    sheetCb = o.onBtn;
+    sh.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(() => { sh.classList.add('show'); b.focus({ preventScroll: true }); });
+  }
+  function closeSheet() {
+    const sh = $('#sheet');
+    sh.classList.remove('show');
+    sh.setAttribute('aria-hidden', 'true');
+  }
+  $('#shBtn').addEventListener('click', () => {
+    const cb = sheetCb; sheetCb = null;
+    closeSheet(); sfx.tap();
+    if (cb) cb();
+  });
+
+  /* ---------- finish / restart ---------- */
+  function confetti() {
+    const box = $('#confetti');
+    const colors = ['#FFC41F', '#FF5C7A', '#43DDA0', '#2D8CFF', '#7A5CFF'];
+    for (let i = 0; i < 44; i++) {
+      const p = document.createElement('i');
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.background = colors[i % colors.length];
+      p.style.animationDuration = (2.6 + Math.random() * 2.2) + 's';
+      p.style.animationDelay = (Math.random() * 1.2) + 's';
+      box.appendChild(p);
+    }
+    setTimeout(() => { box.innerHTML = ''; }, 6500);
+  }
+  function finish() {
+    show('end');
+    const end = $('#end');
+    end.classList.remove('go'); void end.offsetWidth; end.classList.add('go');
+    sfx.win(); confetti();
+    window.scrollTo({ top: 0 });
+  }
+  function restart() {
+    $$('#stars .star').forEach(s => s.classList.remove('on'));
+    startStage(0);
+  }
+
+  $('#startBtn').addEventListener('click', () => { sfx.tap(); restart(); });
+  $('#againBtn').addEventListener('click', () => { sfx.tap(); restart(); });
+
+  /* ---------- start screen scene ---------- */
+  const hero = $('#heroScene');
+  hero.innerHTML = sceneMarkup('book');
+  hero.classList.add('lit');
+  $$('#heroScene .beam').forEach(b => b.classList.add('on'));
+})();
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#CFF0FF">
+<title>نور را دنبال کن!</title>
+<style>
+:root{
+  --sky-1:#CFF0FF;
+  --sky-2:#FFF1B8;
+  --ink:#1F2A6B;
+  --ink-soft:#46528F;
+  --sun:#FFC41F;
+  --sun-deep:#FF8A00;
+  --coral:#FF5C7A;
+  --mint:#43DDA0;
+  --violet:#7A5CFF;
+  --sea:#2D8CFF;
+  --line:#C3D0FF;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --sky-1:#2D3FA8; --sky-2:#7A4FD6; }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; min-height:100vh; min-height:100dvh;
+  font-family:"Vazirmatn","Vazir","IRANSans","Tahoma","Noto Naskh Arabic","Segoe UI",system-ui,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(165deg,var(--sky-1),var(--sky-2)) fixed;
+  line-height:1.6;
+}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:4px solid var(--violet);outline-offset:3px}
+.app{max-width:1000px;margin:0 auto;padding:12px 12px 48px}
+
+/* ---------- header ---------- */
+.top{
+  display:flex;align-items:center;gap:10px;
+  background:#fff;border-radius:26px;padding:8px 14px;
+  box-shadow:0 5px 0 rgba(31,42,107,.14);
+}
+.brand{flex:1;font-weight:900;font-size:18px;white-space:nowrap}
+.stars{display:flex;gap:2px;direction:ltr}
+.star{font-size:34px;line-height:1;color:#D6DDFB;transition:color .2s}
+.star.on{color:var(--sun);text-shadow:0 3px 0 #E39B00;animation:pop .6s}
+.sound{
+  min-height:46px;padding:0 14px;border-radius:16px;border:3px solid var(--line);
+  background:#fff;font-weight:800;font-size:15px;white-space:nowrap;
+}
+.sound[aria-pressed="true"]{background:#E9F4FF;border-color:var(--sea)}
+
+/* ---------- hero / start / end ---------- */
+.hero{
+  margin-top:14px;background:#fff;border-radius:34px;padding:16px;
+  display:grid;gap:16px;align-items:center;
+  box-shadow:0 8px 0 rgba(31,42,107,.14);
+}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 8px;font-weight:900}
+.hero p{margin:0 0 18px;font-size:19px;color:var(--ink-soft)}
+.hero .tiny{margin:14px 0 0;font-size:14px;color:var(--ink-soft)}
+.credit{
+  grid-column:1/-1;text-align:center;
+  background:linear-gradient(90deg,#FFF1B8,#CFF0FF);
+  border:3px solid #DCE7FF;border-radius:22px;padding:10px 14px;
+}
+.credit b{display:block;font-size:20px;font-weight:900;line-height:1.5}
+.credit span{display:block;font-size:17px;font-weight:800;color:var(--ink-soft);line-height:1.5}
+@media (min-width:820px){ .credit b{font-size:26px} .credit span{font-size:20px} }
+@media (min-width:820px){
+  .hero{grid-template-columns:1fr 1fr;padding:28px;gap:30px}
+  .hero h1{font-size:46px}
+}
+.scene-wrap{
+  background:linear-gradient(180deg,#E4F4FF,#FFF7D6);
+  border-radius:28px;padding:8px;display:grid;place-items:center;
+  border:4px solid #DCE7FF;
+}
+.scene-wrap svg{width:100%;height:auto;max-height:36vh;display:block}
+@media (min-width:820px){ .scene-wrap svg{max-height:72vh} }
+
+/* ---------- play layout ---------- */
+.stagebar{
+  margin-top:14px;display:inline-block;background:var(--ink);color:#fff;
+  font-weight:900;font-size:17px;padding:6px 18px;border-radius:999px;
+}
+.layout{display:grid;gap:14px;margin-top:10px}
+@media (min-width:820px){ .layout{grid-template-columns:5fr 6fr;align-items:start} }
+.panel{
+  background:#fff;border-radius:30px;padding:16px;
+  box-shadow:0 8px 0 rgba(31,42,107,.14);
+}
+.prompt{font-size:22px;font-weight:900;margin:0 0 4px;line-height:1.55}
+.sub{margin:0 0 14px;font-size:16px;color:var(--ink-soft)}
+
+.slots{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:5px;align-items:center;margin-bottom:12px}
+.sep{color:#8FA2F5;font-size:15px}
+.slot,.home{position:relative;aspect-ratio:1/1.4;border-radius:22px}
+.slot{border:4px dashed #8FA2F5;background:rgba(143,162,245,.12)}
+.slot .num{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;font-weight:900;color:#9FB0F7}
+.slot.ok{border:4px solid var(--mint);background:#E7FFF3}
+.slot.shake{animation:shake .45s}
+.home{background:rgba(143,162,245,.14)}
+.slot .card,.home .card{position:absolute;inset:0;height:100%}
+
+.tray.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tray.rows{display:grid;gap:12px}
+
+/* ---------- cards ---------- */
+.card{
+  display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;
+  background:#fff;border:4px solid var(--line);border-radius:22px;padding:6px;
+  box-shadow:0 5px 0 #B3C2FF;
+  transition:transform .12s,border-color .12s,background .12s;
+}
+.card:hover{border-color:var(--sea)}
+.card:active{transform:translateY(3px)}
+.card svg{width:100%;height:auto;display:block;flex:none}
+.card .cap{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:12.5px;line-height:1.5}
+@media (min-width:820px){ .card .cap{font-size:15px} }
+.tray.rows .card{display:grid;grid-template-columns:40% 1fr;align-items:center;gap:12px;padding:8px 14px 8px 8px}
+.tray.rows .card .cap{font-size:18px;justify-content:flex-start;text-align:start}
+.card.pop{animation:pop .35s}
+.card.ok{border-color:var(--mint);background:#E7FFF3;box-shadow:0 5px 0 #1FA874}
+.card.bad{border-color:var(--coral);animation:shake .45s}
+.card.off{opacity:.4;pointer-events:none;filter:grayscale(.5)}
+
+/* ---------- buttons ---------- */
+.big-btn{
+  display:block;width:100%;min-height:64px;padding:12px 20px;border:0;border-radius:22px;
+  font-size:21px;font-weight:900;color:var(--ink);background:var(--sun);
+  box-shadow:0 7px 0 #D99A00;transition:transform .1s,box-shadow .1s;
+}
+.big-btn:not(:disabled):active{transform:translateY(5px);box-shadow:0 2px 0 #D99A00}
+.big-btn.mint{background:var(--mint);box-shadow:0 7px 0 #1FA874}
+.big-btn.mint:not(:disabled):active{box-shadow:0 2px 0 #1FA874}
+.big-btn:disabled{opacity:.45;cursor:not-allowed}
+#checkBtn{margin-top:16px}
+
+/* ---------- scene ---------- */
+.lbl{font-weight:800;font-size:17px;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.halo{fill:#FFE98A;opacity:.6;transform-box:fill-box;transform-origin:center;animation:pulse 2.6s ease-in-out infinite}
+.eye-g{transform-box:fill-box;transform-origin:center}
+.lit .eye-g{animation:blink .5s 1.5s 1}
+#heroScene.lit .eye-g{animation:blinkloop 4s 1.6s infinite}
+.beam .glow{fill:none;stroke:rgba(255,196,31,.65);stroke-width:18;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+.beam .dash{fill:none;stroke:#FF8A00;stroke-width:4.5;stroke-linecap:round;stroke-dasharray:9 9;opacity:0}
+.beam.on .glow{animation:draw .7s var(--d) ease-out forwards}
+.beam.on .dash{animation:fadein .3s calc(var(--d) + .55s) forwards, march .8s calc(var(--d) + .55s) linear infinite}
+
+/* ---------- bottom sheet ---------- */
+.sheet{
+  position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(31,42,107,.38);opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s;
+}
+.sheet.show{opacity:1;visibility:visible;transition:opacity .2s}
+.sheet-card{
+  width:min(560px,100%);padding:22px 20px 26px;text-align:center;
+  border-radius:30px 30px 0 0;background:#E7FFF3;border-top:8px solid var(--mint);
+  transform:translateY(50px);transition:transform .25s;
+}
+.sheet.show .sheet-card{transform:none}
+.sheet.bad .sheet-card{background:#FFF3D6;border-top-color:var(--sun-deep)}
+.sh-emoji{font-size:56px;line-height:1.1}
+.sh-title{margin:6px 0 4px;font-size:22px;font-weight:900;line-height:1.6}
+.sh-note{margin:0 0 16px;font-size:17px;color:var(--ink-soft);line-height:1.7}
+.sh-note:empty{display:none}
+
+/* ---------- end screen ---------- */
+.end{text-align:center;justify-items:center}
+.end .big-stars{display:flex;gap:8px;direction:ltr;justify-content:center}
+.end .big-stars span{font-size:92px;line-height:1;color:var(--sun);text-shadow:0 6px 0 #E39B00;transform:scale(0)}
+.end.go .big-stars span{animation:pop .7s forwards}
+.end.go .big-stars span:nth-child(2){animation-delay:.35s}
+.end.go .big-stars span:nth-child(3){animation-delay:.7s}
+.end .btn-wrap{width:min(420px,100%)}
+#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
+#confetti i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall linear forwards}
+
+/* ---------- animations ---------- */
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+@keyframes pulse{50%{transform:scale(1.2);opacity:.85}}
+@keyframes draw{from{stroke-dashoffset:1;opacity:1}to{stroke-dashoffset:0;opacity:1}}
+@keyframes fadein{to{opacity:1}}
+@keyframes march{to{stroke-dashoffset:-18}}
+@keyframes blink{0%,100%{transform:scaleY(1)}40%{transform:scaleY(.1)}}
+@keyframes blinkloop{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .beam .glow{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<!-- shared drawings (no external files, works offline) -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#FF8A00"/>
+    </marker>
+
+    <symbol id="s-lamp" viewBox="0 0 100 100">
+      <line x1="50" y1="0" x2="50" y2="22" stroke="#1F2A6B" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="50" cy="68" r="11" fill="#FFE35C" stroke="#1F2A6B" stroke-width="3"/>
+      <path d="M27 64 L38 22 H62 L73 64 Z" fill="#FF5C7A" stroke="#1F2A6B" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M41 31 L37 54" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".65"/>
+    </symbol>
+
+    <symbol id="s-bulb" viewBox="0 0 100 100">
+      <line x1="50" y1="0" x2="50" y2="14" stroke="#1F2A6B" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="50" cy="52" r="24" fill="#FFE35C" stroke="#1F2A6B" stroke-width="3.5"/>
+      <rect x="39" y="13" width="22" height="20" rx="4" fill="#9AA5D1" stroke="#1F2A6B" stroke-width="3.5"/>
+      <path d="M42 64 V51 q4 -9 8 0 q4 -9 8 0 V64" fill="none" stroke="#FF8A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M35 47 Q36 39 43 35" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
+    </symbol>
+
+    <symbol id="s-book" viewBox="0 0 100 100">
+      <path d="M6 78 Q28 68 50 78 Q72 68 94 78 V86 Q72 76 50 86 Q28 76 6 86 Z" fill="#2D8CFF" stroke="#1F2A6B" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M10 28 Q30 18 50 28 V78 Q30 68 10 78 Z" fill="#fff" stroke="#1F2A6B" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M90 28 Q70 18 50 28 V78 Q70 68 90 78 Z" fill="#fff" stroke="#1F2A6B" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M17 41 Q29 35 43 41 M17 53 Q29 47 43 53 M17 65 Q29 59 43 65 M57 41 Q71 35 83 41 M57 53 Q71 47 83 53 M57 65 Q71 59 83 65" fill="none" stroke="#B8C4F5" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="s-apple" viewBox="0 0 100 100">
+      <path d="M50 30 C36 16 10 28 12 56 C14 80 34 92 50 86 C66 92 86 80 88 56 C90 28 64 16 50 30 Z" fill="#FF4D5E" stroke="#1F2A6B" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M50 30 Q49 18 56 8" fill="none" stroke="#7A4B2A" stroke-width="5" stroke-linecap="round"/>
+      <path d="M54 16 Q66 4 80 12 Q68 24 54 16 Z" fill="#3DDC97" stroke="#1F2A6B" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M24 52 Q25 42 33 38" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    </symbol>
+
+    <symbol id="s-eye" viewBox="0 0 100 100">
+      <path d="M4 52 Q50 8 96 52 Q50 96 4 52 Z" fill="#fff" stroke="#1F2A6B" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="50" cy="52" r="21" fill="#2D8CFF" stroke="#1F2A6B" stroke-width="3"/>
+      <circle cx="50" cy="52" r="10" fill="#1F2A6B"/>
+      <circle cx="57" cy="45" r="5" fill="#fff"/>
+      <path d="M30 31 L24 20 M50 24 L50 12 M70 31 L76 20" fill="none" stroke="#1F2A6B" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <header class="top">
+    <div class="brand">💡 نور را دنبال کن!</div>
+    <div class="stars" id="stars" aria-label="ستاره‌ها">
+      <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+    </div>
+    <button class="sound" id="soundBtn" type="button" aria-pressed="true">🔊 صدا</button>
+  </header>
+
+  <!-- start -->
+  <section id="start" class="hero">
+    <div class="credit">
+      <b>گروه آموزشی پایه سوم ابتدایی</b>
+      <span>علوم تجربی درس هفتم</span>
+    </div>
+    <div class="scene-wrap">
+      <svg id="heroScene" viewBox="0 0 340 400" role="img" aria-label="چراغ، کتاب و چشم. نور از چراغ به کتاب می‌رسد و از کتاب به چشم."></svg>
+    </div>
+    <div>
+      <h1>نور را دنبال کن!</h1>
+      <p>مسیر نور را پیدا کن تا بفهمی چرا ما اجسام را می‌بینیم.</p>
+      <button class="big-btn" id="startBtn" type="button">شروع بازی</button>
+      <p class="tiny">سه مرحله داری و هر مرحله یک ستاره دارد.</p>
+    </div>
+  </section>
+
+  <!-- play -->
+  <main id="play" hidden>
+    <div class="stagebar" id="stageLabel"></div>
+    <div class="layout">
+      <section class="scene-wrap">
+        <svg id="scene" viewBox="0 0 340 400" role="img" aria-label=""></svg>
+      </section>
+      <section class="panel" id="panel">
+        <h2 class="prompt" id="prompt"></h2>
+        <p class="sub" id="sub"></p>
+        <div class="slots" id="slots"></div>
+        <div class="tray" id="tray"></div>
+        <button class="big-btn mint" id="checkBtn" type="button">بررسی مسیر</button>
+      </section>
+    </div>
+  </main>
+
+  <!-- end -->
+  <section id="end" class="hero end" hidden>
+    <div class="big-stars" aria-hidden="true"><span>★</span><span>★</span><span>★</span></div>
+    <h1>آفرین! سه ستاره گرفتی!</h1>
+    <p>ما یک جسم را وقتی می‌بینیم که نور از آن به چشممان برسد. چراغ و لامپ خودشان نور تولید می‌کنند، ولی کتاب و سیب نور را بازمی‌تابانند.</p>
+    <div class="btn-wrap"><button class="big-btn" id="againBtn" type="button">دوباره بازی کن</button></div>
+  </section>
+</div>
+
+<!-- feedback sheet -->
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet-card" role="alertdialog" aria-labelledby="shTitle" aria-describedby="shNote">
+    <div class="sh-emoji" id="shEmoji"></div>
+    <p class="sh-title" id="shTitle"></p>
+    <p class="sh-note" id="shNote"></p>
+    <button class="big-btn" id="shBtn" type="button"></button>
+  </div>
+</div>
+<div id="confetti" aria-hidden="true"></div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  const shuffle = a => { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+
+  /* ---------- sound (optional, generated in the browser, no files) ---------- */
+  let soundOn = true, ac = null;
+  function audio() {
+    if (!soundOn) return null;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+    } catch (e) { return null; }
+    return ac;
+  }
+  function tone(f, at, dur, type, vol) {
+    const a = audio(); if (!a) return;
+    const t = a.currentTime + at, o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(a.destination);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+  const sfx = {
+    tap:  () => tone(620, 0, .09, 'triangle', .14),
+    good: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .1, .25, 'sine', .2)),
+    bad:  () => { tone(330, 0, .18, 'triangle', .18); tone(247, .17, .3, 'triangle', .18); },
+    star: () => { tone(1319, 0, .18, 'sine', .16); tone(1760, .12, .3, 'sine', .16); },
+    win:  () => [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => tone(f, i * .12, .35, 'sine', .2))
+  };
+  $('#soundBtn').addEventListener('click', () => {
+    soundOn = !soundOn;
+    const b = $('#soundBtn');
+    b.setAttribute('aria-pressed', soundOn);
+    b.textContent = soundOn ? '🔊 صدا' : '🔇 بی‌صدا';
+    sfx.tap();
+  });
+
+  /* ---------- drawing helpers ---------- */
+  const use = (id, x, y, w, h, extra = '') => `<use href="#${id}" x="${x}" y="${y}" width="${w}" height="${h}" ${extra}/>`;
+  const halo = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#FFE98A" opacity=".7"/>`;
+  const arrow = (x1, y1, x2, y2) =>
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#FFD34D" stroke-width="14" stroke-linecap="round" opacity=".65"/>` +
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#FF8A00" stroke-width="4" stroke-linecap="round" marker-end="url(#arr)"/>`;
+  const rays = (cx, cy, r1, r2, angs) => angs.map(a => {
+    const t = a * Math.PI / 180;
+    return `<line x1="${(cx + r1 * Math.cos(t)).toFixed(1)}" y1="${(cy + r1 * Math.sin(t)).toFixed(1)}" x2="${(cx + r2 * Math.cos(t)).toFixed(1)}" y2="${(cy + r2 * Math.sin(t)).toFixed(1)}" stroke="#FFB000" stroke-width="5" stroke-linecap="round"/>`;
+  }).join('');
+
+  const beam = (d, delay) =>
+    `<g class="beam" style="--d:${delay}s"><path class="glow" pathLength="1" d="${d}"/><path class="dash" d="${d}" marker-end="url(#arr)"/></g>`;
+
+  function sceneMarkup(kind) {
+    const isBulb = kind === 'bulb';
+    const src = isBulb ? use('s-bulb', 185, 15, 90, 90) : use('s-lamp', 185, 15, 90, 90);
+    const haloY = isBulb ? 62 : 76;
+    let mid = '', midName = '', beams = '';
+    if (kind === 'book')  { mid = use('s-book', 65, 150, 100, 100);  midName = 'کتاب'; }
+    if (kind === 'apple') { mid = use('s-apple', 65, 150, 100, 100); midName = 'سیب'; }
+    if (isBulb) {
+      beams = beam('M230 94 L230 326', 0);
+    } else {
+      const cx = kind === 'book' ? 156 : 152;
+      beams = beam(`M228 98 L${cx} 198`, 0) + beam(`M${cx} 205 L218 328`, 0.8);
+    }
+    const label = (x, y, t) => `<text class="lbl" x="${x}" y="${y}" text-anchor="middle">${t}</text>`;
+    return `
+      <circle class="halo" cx="230" cy="${haloY}" r="40"/>
+      ${src}
+      ${mid}
+      <g class="eye-g">${use('s-eye', 185, 295, 90, 90)}</g>
+      ${beams}
+      ${label(308, isBulb ? 68 : 80, isBulb ? 'لامپ' : 'چراغ')}
+      ${mid ? label(112, 268, midName) : ''}
+      ${label(308, 350, 'چشم')}`;
+  }
+
+  /* ---------- card pictures ---------- */
+  const ART = {
+    s1a: () => halo(80, 56, 26) + use('s-lamp', 40, 0, 80, 80) + rays(80, 54, 15, 30, [25, 55, 90, 125, 155]),
+    s1b: () => halo(126, 34, 20) + use('s-lamp', 98, 0, 56, 56) + use('s-book', 8, 52, 76, 76) + arrow(116, 52, 82, 76),
+    s1c: () => use('s-book', 6, 8, 66, 66) + use('s-eye', 88, 62, 64, 64) + arrow(68, 50, 98, 84),
+
+    s2a: () => halo(80, 26, 26) + use('s-bulb', 55, 0, 50, 50) + use('s-eye', 50, 70, 60, 60) + arrow(80, 44, 80, 84),
+    s2b: () => halo(80, 26, 26) + use('s-bulb', 55, 0, 50, 50) + use('s-eye', 50, 70, 60, 60) + arrow(80, 86, 80, 44),
+    s2c: () => halo(126, 26, 22) + use('s-bulb', 101, 0, 50, 50) + use('s-book', 6, 38, 56, 56) + use('s-eye', 98, 80, 50, 50) + arrow(112, 42, 62, 62) + arrow(60, 82, 100, 100),
+
+    s3a: () => halo(126, 38, 22) + use('s-lamp', 98, 0, 56, 56) + use('s-apple', 10, 50, 72, 72) + arrow(116, 54, 80, 80),
+    s3b: () => halo(78, 38, 22) + use('s-lamp', 50, 0, 56, 56) + use('s-eye', 48, 68, 60, 60) + use('s-apple', 112, 76, 38, 38, 'opacity=".4"') + arrow(78, 62, 78, 86),
+    s3c: () => halo(44, 82, 46) + rays(44, 81, 48, 58, [235, 270, 305]) + use('s-apple', 6, 44, 76, 76) + use('s-eye', 98, 62, 56, 56) + arrow(80, 90, 104, 90)
+  };
+
+  /* ---------- game content ---------- */
+  const WRONG = 'یک بار دیگر فکر کن؛ آیا جسم خودش نور تولید می‌کند یا نور را بازمی‌تاباند؟';
+  const RIGHT = 'آفرین! مسیر نور را درست پیدا کردی.';
+
+  const STAGES = [
+    {
+      type: 'order', scene: 'book',
+      sceneLabel: 'چراغ بالا، کتاب وسط و چشم پایین',
+      prompt: 'مسیر نور را مرتب کن!',
+      sub: 'کارت‌ها را به ترتیب درست در جاهای خالی بگذار: از چراغ تا چشم.',
+      cards: [
+        { id: 's1a', cap: 'چراغ نور می‌دهد' },
+        { id: 's1b', cap: 'نور به کتاب می‌رسد' },
+        { id: 's1c', cap: 'نور به چشم می‌رسد' }
+      ],
+      answer: ['s1a', 's1b', 's1c'],
+      note: 'چراغ نور تولید می‌کند و کتاب نور را بازمی‌تاباند.'
+    },
+    {
+      type: 'choose', scene: 'bulb',
+      sceneLabel: 'یک لامپ روشن بالا و یک چشم پایین',
+      prompt: 'لامپ روشن است. نور چطور به چشم می‌رسد؟',
+      sub: 'یکی از کارت‌ها را انتخاب کن.',
+      cards: [
+        { id: 's2a', cap: 'نور مستقیم از لامپ به چشم می‌رسد' },
+        { id: 's2b', cap: 'نور از چشم به لامپ می‌رود' },
+        { id: 's2c', cap: 'نور اول به کتاب می‌رسد، بعد به چشم' }
+      ],
+      answer: 's2a',
+      note: 'لامپ روشن خودش نور تولید می‌کند، پس نورش مستقیم به چشم می‌رسد.'
+    },
+    {
+      type: 'choose', scene: 'apple',
+      sceneLabel: 'چراغ بالا، یک سیب وسط و چشم پایین',
+      prompt: 'برای دیدن سیب، نور ابتدا باید به کجا برسد؟',
+      sub: 'یکی از کارت‌ها را انتخاب کن.',
+      cards: [
+        { id: 's3a', cap: 'به خود سیب' },
+        { id: 's3b', cap: 'به چشم من' },
+        { id: 's3c', cap: 'به هیچ‌جا؛ سیب خودش نور دارد' }
+      ],
+      answer: 's3a',
+      note: 'سیب خودش نور ندارد. نور اول به سیب می‌رسد، از آن بازمی‌تابد و به چشم ما می‌رسد.'
+    }
+  ];
+
+  /* ---------- state ---------- */
+  let stageIdx = 0, locked = false, slotEls = [], homeOf = {};
+  const scene = $('#scene'), tray = $('#tray'), slotsEl = $('#slots'), checkBtn = $('#checkBtn');
+
+  function show(id) {
+    ['start', 'play', 'end'].forEach(s => { $('#' + s).hidden = (s !== id); });
+  }
+
+  function makeCard(c) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'card'; b.dataset.id = c.id;
+    b.innerHTML = `<svg viewBox="0 0 160 130" aria-hidden="true">${ART[c.id]()}</svg><span class="cap">${c.cap}</span>`;
+    return b;
+  }
+
+  function startStage(i) {
+    stageIdx = i; locked = false; closeSheet();
+    const st = STAGES[i];
+    $('#stageLabel').textContent = `مرحله ${fa(i + 1)} از ${fa(STAGES.length)}`;
+    $('#prompt').textContent = st.prompt;
+    $('#sub').textContent = st.sub;
+    scene.classList.remove('lit');
+    scene.innerHTML = sceneMarkup(st.scene);
+    scene.setAttribute('aria-label', st.sceneLabel);
+    tray.innerHTML = ''; slotsEl.innerHTML = '';
+
+    if (st.type === 'order') {
+      slotsEl.hidden = false; checkBtn.hidden = false; checkBtn.disabled = true;
+      tray.className = 'tray cols';
+      slotEls = []; homeOf = {};
+      for (let k = 0; k < 3; k++) {
+        if (k) slotsEl.insertAdjacentHTML('beforeend', '<span class="sep" aria-hidden="true">◀</span>');
+        const s = document.createElement('div');
+        s.className = 'slot';
+        s.innerHTML = `<span class="num">${fa(k + 1)}</span>`;
+        slotsEl.appendChild(s); slotEls.push(s);
+      }
+      let order;
+      do { order = shuffle(st.cards); } while (order.every((c, k) => c.id === st.answer[k]));
+      order.forEach(c => {
+        const h = document.createElement('div'); h.className = 'home';
+        h.appendChild(makeCard(c)); tray.appendChild(h); homeOf[c.id] = h;
+      });
+    } else {
+      slotsEl.hidden = true; checkBtn.hidden = true;
+      tray.className = 'tray rows';
+      shuffle(st.cards).forEach(c => tray.appendChild(makeCard(c)));
+    }
+    show('play');
+    window.scrollTo({ top: 0 });
+  }
+
+  /* ---------- interactions ---------- */
+  $('#panel').addEventListener('click', e => {
+    const card = e.target.closest('.card');
+    if (!card || locked) return;
+    const st = STAGES[stageIdx];
+    if (st.type === 'order') {
+      const inSlot = card.closest('.slot');
+      if (inSlot) {
+        homeOf[card.dataset.id].appendChild(card);
+      } else {
+        const empty = slotEls.find(s => !s.querySelector('.card'));
+        if (!empty) return;
+        empty.appendChild(card);
+      }
+      card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
+      card.focus({ preventScroll: true });
+      sfx.tap();
+      checkBtn.disabled = !slotEls.every(s => s.querySelector('.card'));
+    } else {
+      if (card.dataset.id === st.answer) { card.classList.add('ok'); success(); }
+      else { card.classList.add('bad'); fail(() => { card.classList.remove('bad'); card.classList.add('off'); }); }
+    }
+  });
+
+  checkBtn.addEventListener('click', () => {
+    if (locked) return;
+    const st = STAGES[stageIdx];
+    const ids = slotEls.map(s => s.querySelector('.card') && s.querySelector('.card').dataset.id);
+    if (ids.some(x => !x)) return;
+    if (ids.join() === st.answer.join()) {
+      slotEls.forEach(s => s.classList.add('ok'));
+      $$('#slots .card').forEach(c => c.classList.add('ok'));
+      success();
+    } else {
+      slotEls.forEach(s => { s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake'); });
+      fail(() => {
+        slotEls.forEach(s => s.classList.remove('shake'));
+        slotEls.forEach(s => { const c = s.querySelector('.card'); if (c) homeOf[c.dataset.id].appendChild(c); });
+        checkBtn.disabled = true;
+      });
+    }
+  });
+
+  function success() {
+    locked = true;
+    const st = STAGES[stageIdx];
+    sfx.good();
+    scene.classList.add('lit');
+    $$('#scene .beam').forEach(b => b.classList.add('on'));
+    setTimeout(() => { $$('#stars .star')[stageIdx].classList.add('on'); sfx.star(); }, 900);
+    const last = stageIdx === STAGES.length - 1;
+    setTimeout(() => openSheet({
+      kind: 'good', emoji: '🌟', title: RIGHT, note: st.note,
+      btn: last ? 'ببین چند ستاره گرفتی!' : 'مرحله بعد', btnClass: 'mint',
+      onBtn: () => last ? finish() : startStage(stageIdx + 1)
+    }), 1900);
+  }
+
+  function fail(reset) {
+    locked = true;
+    sfx.bad();
+    setTimeout(() => openSheet({
+      kind: 'bad', emoji: '🤔', title: WRONG, note: '',
+      btn: 'دوباره امتحان می‌کنم', btnClass: '',
+      onBtn: () => { reset(); locked = false; }
+    }), 450);
+  }
+
+  /* ---------- bottom sheet ---------- */
+  let sheetCb = null;
+  function openSheet(o) {
+    const sh = $('#sheet');
+    sh.className = 'sheet ' + o.kind;
+    $('#shEmoji').textContent = o.emoji;
+    $('#shTitle').textContent = o.title;
+    $('#shNote').textContent = o.note;
+    const b = $('#shBtn');
+    b.textContent = o.btn;
+    b.className = 'big-btn ' + (o.btnClass || '');
+    sheetCb = o.onBtn;
+    sh.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(() => { sh.classList.add('show'); b.focus({ preventScroll: true }); });
+  }
+  function closeSheet() {
+    const sh = $('#sheet');
+    sh.classList.remove('show');
+    sh.setAttribute('aria-hidden', 'true');
+  }
+  $('#shBtn').addEventListener('click', () => {
+    const cb = sheetCb; sheetCb = null;
+    closeSheet(); sfx.tap();
+    if (cb) cb();
+  });
+
+  /* ---------- finish / restart ---------- */
+  function confetti() {
+    const box = $('#confetti');
+    const colors = ['#FFC41F', '#FF5C7A', '#43DDA0', '#2D8CFF', '#7A5CFF'];
+    for (let i = 0; i < 44; i++) {
+      const p = document.createElement('i');
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.background = colors[i % colors.length];
+      p.style.animationDuration = (2.6 + Math.random() * 2.2) + 's';
+      p.style.animationDelay = (Math.random() * 1.2) + 's';
+      box.appendChild(p);
+    }
+    setTimeout(() => { box.innerHTML = ''; }, 6500);
+  }
+  function finish() {
+    show('end');
+    const end = $('#end');
+    end.classList.remove('go'); void end.offsetWidth; end.classList.add('go');
+    sfx.win(); confetti();
+    window.scrollTo({ top: 0 });
+  }
+  function restart() {
+    $$('#stars .star').forEach(s => s.classList.remove('on'));
+    startStage(0);
+  }
+
+  $('#startBtn').addEventListener('click', () => { sfx.tap(); restart(); });
+  $('#againBtn').addEventListener('click', () => { sfx.tap(); restart(); });
+
+  /* ---------- start screen scene ---------- */
+  const hero = $('#heroScene');
+  hero.innerHTML = sceneMarkup('book');
+  hero.classList.add('lit');
+  $$('#heroScene .beam').forEach(b => b.classList.add('on'));
+})();
+</script>
+</body>
+</html>
