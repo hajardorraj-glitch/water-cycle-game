@@ -1,0 +1,470 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برای هر کار، کدام آینه؟</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vazirmatn/33.003/Vazirmatn-font-face.css">
+<style>
+:root{
+  --bg1:#1B1464; --bg2:#3A2BA6; --ink:#1A1446; --card:#FFFFFF;
+  --sun:#FFD23F; --sun-d:#D9A400; --cyan:#46E0FF; --good:#22C98A; --bad:#FF5C6C;
+  --paper:#F4F2FF; --note:#FFF8D6; --on-bg:#FFFFFF;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg1:#100B45; --bg2:#2A1F85; --paper:#EAE7FF; --note:#FFF3C2; color-scheme: dark; }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:"Vazirmatn","Vazir",Tahoma,"Segoe UI",system-ui,sans-serif;
+  color:var(--on-bg);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(70,224,255,.28), transparent 38%),
+    radial-gradient(circle at 92% 30%, rgba(255,210,63,.16), transparent 34%),
+    linear-gradient(165deg,var(--bg1),var(--bg2));
+  background-attachment:fixed;
+  line-height:1.8;
+  -webkit-tap-highlight-color:transparent;
+}
+.shell{max-width:560px;margin:0 auto;padding:12px 16px 40px;min-height:100dvh;display:flex;flex-direction:column}
+.tools{display:flex;gap:10px;justify-content:flex-start;padding-bottom:6px}
+.tool{
+  width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;position:relative;
+  background:rgba(255,255,255,.16);color:#fff;font-size:20px;line-height:44px;
+}
+.tool.off{opacity:.55}
+.tool.off::after{content:"";position:absolute;inset:50% 9px auto 9px;height:3px;background:#fff;border-radius:3px;transform:rotate(-40deg)}
+button{font-family:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#app{flex:1;display:flex;flex-direction:column}
+.screen{flex:1;display:flex;flex-direction:column;gap:16px;animation:enter .5s ease both}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* cover */
+.cover{align-items:center;text-align:center;justify-content:center;gap:14px;padding-top:6px}
+.group-line{font-size:15px;font-weight:600;opacity:.92}
+.group-line + .group-line{margin-top:-10px}
+.badge{display:inline-block;background:var(--sun);color:var(--ink);font-weight:800;font-size:15px;padding:2px 16px;border-radius:999px}
+.title{
+  font-size:clamp(34px,10vw,50px);font-weight:900;line-height:1.45;color:#fff;
+  text-shadow:0 4px 0 var(--sun-d),0 8px 18px rgba(0,0,0,.28);
+}
+.big-mascot{width:min(52vw,210px);filter:drop-shadow(0 14px 18px rgba(0,0,0,.3))}
+.btn{
+  border:0;cursor:pointer;background:var(--sun);color:var(--ink);font-weight:900;font-size:20px;
+  padding:12px 34px;border-radius:999px;box-shadow:0 6px 0 var(--sun-d);transition:transform .08s,box-shadow .08s;
+}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--sun-d)}
+
+/* mascot */
+.mascot-svg{display:block;animation:bob 3.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.mascot-svg .eyes-cheer,.mascot-svg .mouth-oops{display:none}
+.mascot-svg[data-mood=cheer] .eyes-open{display:none}
+.mascot-svg[data-mood=cheer] .eyes-cheer{display:inline}
+.mascot-svg[data-mood=oops] .mouth-happy{display:none}
+.mascot-svg[data-mood=oops] .mouth-oops{display:inline}
+
+/* intro */
+.intro{align-items:center;text-align:center;justify-content:center;gap:18px}
+.say{background:#fff;color:var(--ink);border-radius:26px;padding:18px 20px;font-size:21px;font-weight:800;line-height:1.9;box-shadow:0 8px 0 rgba(10,5,60,.3)}
+.say small{display:block;font-size:16px;font-weight:600;margin-top:4px;color:#4a3f8f}
+.places{display:flex;gap:12px;justify-content:center}
+.place-chip{width:74px;height:74px;border-radius:22px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:38px}
+
+/* question */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.step{font-weight:800;font-size:16px;background:rgba(255,255,255,.16);padding:2px 14px;border-radius:999px}
+.stars{display:flex;gap:4px}
+.star{width:30px;height:30px}
+.star path{fill:rgba(255,255,255,.22)}
+.star.gold path{fill:var(--sun);stroke:#fff;stroke-width:1}
+.star.silver path{fill:#D5DCF2;stroke:#fff;stroke-width:1}
+.star.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.2) rotate(-40deg)}to{transform:none}}
+.scene{border-radius:28px;background:var(--tint,#E8E4FF);color:var(--ink);padding:14px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 8px 0 rgba(10,5,60,.3)}
+.scene-emoji{font-size:54px;line-height:1}
+.scene-name{font-weight:900;font-size:20px}
+.qtext{font-size:20px;font-weight:800;line-height:2}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opt{
+  border:3px solid transparent;border-radius:22px;background:var(--card);color:var(--ink);
+  padding:8px 4px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;
+  box-shadow:0 6px 0 rgba(10,5,60,.35);transition:transform .12s,opacity .2s;
+}
+.opt:hover:not(:disabled){transform:translateY(-3px)}
+.opt:active:not(:disabled){transform:translateY(3px)}
+.opt .mi{width:100%;max-width:92px;height:auto}
+.opt .lab{font-weight:900;font-size:18px}
+.opt.right{border-color:var(--good);background:#E9FFF5}
+.opt.wrong{border-color:var(--bad);background:#FFF0F2;animation:shake .45s}
+.opt.dim{opacity:.5}
+.opt:disabled{cursor:default}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.coach{display:flex;align-items:flex-start;gap:10px}
+.coach .mascot-svg{width:74px;flex:none}
+.bubble{position:relative;flex:1;background:#fff;color:var(--ink);border-radius:20px;padding:10px 14px;font-weight:700;font-size:16px;line-height:1.9;transition:background .2s}
+.bubble::before{content:"";position:absolute;inset-inline-start:-6px;top:22px;width:14px;height:14px;background:inherit;transform:rotate(45deg);border-radius:3px}
+.bubble.good{background:#DFFBEF}
+.bubble.bad{background:#FFE4E7}
+.bubble .hint{display:block;font-weight:600;margin-top:2px}
+.reveal{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.14);border-radius:26px;padding:14px;animation:enter .5s ease both}
+.lens{width:140px;height:140px;flex:none;border-radius:50%;overflow:hidden;position:relative;border:8px solid #DDE3FF;
+  background:radial-gradient(circle at 35% 30%,#fff,#BEEBFF 70%);box-shadow:inset 0 0 18px rgba(26,20,70,.25),0 8px 16px rgba(0,0,0,.25);
+  display:grid;place-items:center}
+.lens::after{content:"";position:absolute;width:46%;height:18%;left:14%;top:12%;background:rgba(255,255,255,.75);border-radius:50%;transform:rotate(-30deg)}
+.lens-in{display:flex;gap:2px;font-size:30px;line-height:1;transition:transform 1.4s cubic-bezier(.25,.9,.3,1)}
+.lens-in.big{font-size:56px}
+.reveal p{font-weight:700;font-size:16px;line-height:1.9}
+.next-wrap{display:flex;justify-content:center;padding-top:4px}
+
+/* final */
+.final{align-items:center;text-align:center;gap:14px}
+.final .stars-big{display:flex;gap:6px;justify-content:center}
+.final .star{width:58px;height:58px}
+.final h2{font-size:30px;font-weight:900;text-shadow:0 3px 0 var(--sun-d)}
+.final .msg{font-size:17px;font-weight:600}
+.learn{width:100%;background:var(--note);color:var(--ink);border-radius:28px;padding:18px 18px 20px;text-align:right;box-shadow:0 8px 0 rgba(10,5,60,.3)}
+.learn h3{font-size:21px;font-weight:900;margin-bottom:6px}
+.learn .trio{display:flex;justify-content:space-around;margin:6px 0 10px}
+.learn .trio div{display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:14px;width:30%}
+.learn .trio .mi{width:64px;height:auto}
+.learn p{font-size:17px;font-weight:600;line-height:2}
+.learn p + p{margin-top:6px}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<!-- shared SVG gradients -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#C9D2F5"/><stop offset="1" stop-color="#8E9BD0"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0FDFF"/><stop offset="1" stop-color="#8FE3FF"/></linearGradient>
+    <linearGradient id="g-flat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0FDFF"/><stop offset="1" stop-color="#9BE7FF"/></linearGradient>
+    <radialGradient id="g-concave" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#4DB4EA"/><stop offset=".6" stop-color="#9ADCF7"/><stop offset="1" stop-color="#E4F9FF"/></radialGradient>
+    <radialGradient id="g-convex" cx=".38" cy=".34" r=".7"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#B5EBFF"/><stop offset="1" stop-color="#4FA9DB"/></radialGradient>
+  </defs>
+</svg>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div class="shell">
+  <div class="tools">
+    <button class="tool" id="tMusic" aria-pressed="true" aria-label="آهنگ" title="آهنگ">🎵</button>
+    <button class="tool" id="tSfx" aria-pressed="true" aria-label="صدای بازی" title="صدای بازی">🔊</button>
+  </div>
+  <main id="app"></main>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- helpers ---------- */
+const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const app = document.getElementById('app');
+const pick = a => a[Math.floor(Math.random()*a.length)];
+
+/* ---------- content ---------- */
+const KINDS = { flat:'تخت', concave:'فرورفته', convex:'برآمده' };
+const QS = [
+  { place:'اتاق آرایش', emoji:'💇', tint:'#FFE3EE',
+    q:'برای مرتب کردن موها و دیدن تصویر صورت، کدام آینه مناسب‌تر است؟',
+    answer:'flat',
+    hint:'دنبال آینه‌ای باش که صورتت را همان‌طور که هست نشان بدهد؛ نه بزرگ‌تر، نه کوچک‌تر.',
+    explain:'آینه تخت تصویر معمولی نشان می‌دهد؛ برای مرتب کردن مو عالی است.',
+    lens:'<span class="lens-in big" data-from="1" data-to="1">🙂</span>' },
+  { place:'مطب دندان‌پزشکی', emoji:'🦷', tint:'#DDF7EC',
+    q:'برای دیدن بهتر بخش کوچکی از دندان‌ها در فاصله نزدیک، کدام آینه مناسب‌تر است؟',
+    answer:'concave',
+    hint:'بخش کوچک باید بزرگ‌تر دیده شود. کدام آینه بزرگ‌نمایی می‌کند؟',
+    explain:'آینه فرورفته جزئیات نزدیک را بزرگ‌تر نشان می‌دهد.',
+    lens:'<span class="lens-in big" data-from=".5" data-to="1.5">🦷</span>' },
+  { place:'خودرو در خیابان', emoji:'🚗', tint:'#DDEFFF',
+    q:'برای دیدن محدوده بیشتری از پشت خودرو، کدام آینه مناسب‌تر است؟',
+    answer:'convex',
+    hint:'راننده باید جای زیادی را یک‌جا ببیند. کدام آینه محدوده وسیع‌تری نشان می‌دهد؟',
+    explain:'آینه برآمده محدوده وسیع‌تری از محیط را نشان می‌دهد.',
+    lens:'<span class="lens-in" data-from="2.3" data-to=".85"><span>🌳</span><span>🚗</span><span>🚌</span><span>🚲</span></span>' }
+];
+const PRAISE = ['آفرین! درست بود 🎉','عالی بود! 👏','درخشان! ✨','تو یه دانشمند واقعی‌ای! 🔬'];
+const OOPS = ['نزدیک بود! یه بار دیگه امتحان کن 💪','اشکال نداره، دانشمندها هم چند بار امتحان می‌کنن!','داشتی نزدیک می\u200cشدی! یه سرنخ برات دارم 👇'];
+
+/* ---------- svg pieces ---------- */
+function mirrorIcon(kind){
+  const glare = {
+    flat:'<path d="M28 30 L46 12" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/><path d="M22 44 L36 30" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>',
+    concave:'<path d="M24 34 Q28 20 42 14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>',
+    convex:'<ellipse cx="36" cy="28" rx="11" ry="7" fill="#fff" opacity=".85" transform="rotate(-30 36 28)"/>'
+  }[kind];
+  const side = {
+    flat:'M22 98 H74',
+    concave:'M22 100 Q48 86 74 100',
+    convex:'M22 95 Q48 110 74 95'
+  }[kind];
+  return `<svg class="mi" viewBox="0 0 96 128" aria-hidden="true">
+    <circle cx="48" cy="44" r="40" fill="url(#frame)"/>
+    <circle cx="48" cy="44" r="33" fill="url(#g-${kind})"/>
+    ${glare}
+    <path d="${side}" stroke="#4a3f8f" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="48" cy="120" rx="10" ry="5" fill="#fff" stroke="#4a3f8f" stroke-width="2"/>
+    <circle cx="48" cy="120" r="3" fill="#1A1446"/>
+  </svg>`;
+}
+function mascot(mood, cls){
+  return `<svg class="mascot-svg ${cls||''}" viewBox="0 0 120 150" data-mood="${mood}" role="img" aria-label="آینه‌ک، دوست آینه‌ای تو">
+    <rect x="52" y="92" width="16" height="50" rx="8" fill="url(#frame)"/>
+    <circle cx="60" cy="56" r="50" fill="url(#frame)"/>
+    <circle cx="60" cy="56" r="42" fill="url(#glass)"/>
+    <path d="M30 36 Q38 22 54 18" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".9"/>
+    <g class="eyes-open"><ellipse cx="45" cy="54" rx="5" ry="7" fill="#1A1446"/><ellipse cx="75" cy="54" rx="5" ry="7" fill="#1A1446"/>
+      <circle cx="47" cy="51" r="2" fill="#fff"/><circle cx="77" cy="51" r="2" fill="#fff"/></g>
+    <g class="eyes-cheer" fill="none" stroke="#1A1446" stroke-width="4" stroke-linecap="round"><path d="M39 57 Q45 47 51 57"/><path d="M69 57 Q75 47 81 57"/></g>
+    <ellipse cx="36" cy="70" rx="6" ry="4" fill="#FF9DB5" opacity=".75"/><ellipse cx="84" cy="70" rx="6" ry="4" fill="#FF9DB5" opacity=".75"/>
+    <path class="mouth-happy" d="M48 70 Q60 86 72 70" stroke="#1A1446" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse class="mouth-oops" cx="60" cy="77" rx="6" ry="7.5" fill="#1A1446"/>
+  </svg>`;
+}
+const STAR_PATH = 'M12 2l3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z';
+const star = (state, extra) => `<svg class="star ${state||''} ${extra||''}" viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}"/></svg>`;
+
+/* ---------- sound ---------- */
+const MEL = [12,16,14,12, 9,12,14,null,  7,9,12,9, 7,4,7,null,  12,16,19,16, 14,12,14,null,  9,7,4,7, 9,12,9,null];
+const BASS = [-12,-3,-12,-5];
+const Snd = {
+  ctx:null, music:true, sfx:true, timer:null, next:0, step:0,
+  init(){
+    if(!this.ctx){
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      this.ctx = new AC();
+      this.master = this.ctx.createGain(); this.master.gain.value = .9; this.master.connect(this.ctx.destination);
+    }
+    if(this.ctx.state === 'suspended') this.ctx.resume();
+  },
+  f(n){ return 261.63*Math.pow(2,n/12); },
+  tone(hz,t,d,type,v){
+    if(!this.ctx) return;
+    const o=this.ctx.createOscillator(), g=this.ctx.createGain();
+    o.type=type; o.frequency.value=hz;
+    g.gain.setValueAtTime(.0001,t);
+    g.gain.exponentialRampToValueAtTime(v,t+.02);
+    g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(g); g.connect(this.master);
+    o.start(t); o.stop(t+d+.05);
+  },
+  seq(notes,gap,type,v,d){
+    if(!this.ctx || !this.sfx) return;
+    const t=this.ctx.currentTime+.02;
+    notes.forEach((hz,i)=>this.tone(hz,t+i*gap,d||.25,type||'triangle',v||.2));
+  },
+  click(){ this.seq([660],0,'sine',.12,.1); },
+  right(){ this.seq([523,659,784,1047],.09,'triangle',.22,.3); },
+  wrong(){ this.seq([240,175],.16,'sawtooth',.07,.28); },
+  sparkle(){ this.seq([1319,1760,2093],.08,'sine',.12,.25); },
+  fanfare(){ this.seq([523,523,523,659,784,659,784,1047],.13,'triangle',.22,.35); },
+  startMusic(){
+    if(!this.ctx || !this.music || this.timer) return;
+    this.next=this.ctx.currentTime+.1;
+    this.timer=setInterval(()=>this.sched(),100);
+  },
+  stopMusic(){ clearInterval(this.timer); this.timer=null; },
+  sched(){
+    const sp=.26;
+    while(this.next < this.ctx.currentTime+.4){
+      const s=this.step%32, m=MEL[s];
+      if(m!==null) this.tone(this.f(m),this.next,sp*1.6,'triangle',.05);
+      if(s%4===0) this.tone(this.f(BASS[Math.floor(s/8)]),this.next,sp*3,'sine',.07);
+      this.next+=sp; this.step++;
+    }
+  }
+};
+const tMusic=document.getElementById('tMusic'), tSfx=document.getElementById('tSfx');
+tMusic.addEventListener('click',()=>{
+  Snd.init(); Snd.music=!Snd.music;
+  tMusic.classList.toggle('off',!Snd.music); tMusic.setAttribute('aria-pressed',Snd.music);
+  Snd.music ? Snd.startMusic() : Snd.stopMusic();
+});
+tSfx.addEventListener('click',()=>{
+  Snd.init(); Snd.sfx=!Snd.sfx;
+  tSfx.classList.toggle('off',!Snd.sfx); tSfx.setAttribute('aria-pressed',Snd.sfx);
+  tSfx.textContent = Snd.sfx ? '🔊' : '🔈';
+  Snd.click();
+});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden) Snd.stopMusic(); else if(Snd.ctx && Snd.music) Snd.startMusic();
+});
+
+/* ---------- confetti ---------- */
+function confetti(power){
+  if(reduce) return;
+  const c=document.getElementById('fx'), g=c.getContext('2d');
+  c.width=innerWidth; c.height=innerHeight;
+  const cols=['#FFD23F','#46E0FF','#FF5C6C','#22C98A','#FFFFFF','#B58BFF'];
+  const n=power||70;
+  const ps=Array.from({length:n},()=>({
+    x:c.width/2+(Math.random()-.5)*80, y:c.height*.55,
+    vx:(Math.random()-.5)*12, vy:-6-Math.random()*10,
+    s:5+Math.random()*7, r:Math.random()*6, vr:(Math.random()-.5)*.4,
+    c:pick(cols)
+  }));
+  let t=0;
+  (function frame(){
+    g.clearRect(0,0,c.width,c.height);
+    ps.forEach(p=>{
+      p.vy+=.38; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr;
+      g.save(); g.translate(p.x,p.y); g.rotate(p.r); g.fillStyle=p.c; g.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6); g.restore();
+    });
+    if(++t<110) requestAnimationFrame(frame); else g.clearRect(0,0,c.width,c.height);
+  })();
+}
+
+/* ---------- state ---------- */
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+function newGame(){
+  const slots = shuffle([0,1,2]);
+  const orders = QS.map((q,qi)=>{
+    const others = shuffle(Object.keys(KINDS).filter(k=>k!==q.answer));
+    const o=[]; for(let p=0;p<3;p++) o.push(p===slots[qi] ? q.answer : others.shift());
+    return o;
+  });
+  return { i:0, results:[], tries:0, streak:0, orders };
+}
+let S = newGame();
+
+/* ---------- screens ---------- */
+function cover(){
+  app.innerHTML = `
+  <section class="screen cover">
+    <p class="group-line">گروه آموزشی پایه سوم ابتدایی</p>
+    <p class="group-line">علوم تجربی درس هفتم</p>
+    <span class="badge">بازی آموزشی</span>
+    <h1 class="title">برای هر کار،<br>کدام آینه؟</h1>
+    ${mascot('happy','big-mascot')}
+    <button class="btn" id="go">شروع بازی</button>
+  </section>`;
+}
+function intro(){
+  app.innerHTML = `
+  <section class="screen intro">
+    ${mascot('cheer','big-mascot')}
+    <div class="say">تصور کن مسئول انتخاب آینه برای سه مکان هستی.
+      <small>برای هر موقعیت، آینه مناسب را پیدا کن.</small></div>
+    <div class="places" aria-hidden="true"><div class="place-chip">💇</div><div class="place-chip">🦷</div><div class="place-chip">🚗</div></div>
+    <button class="btn" id="begin">بزن بریم</button>
+  </section>`;
+}
+function starsBar(){
+  return [0,1,2].map(i=>star(S.results[i]||'', '')).join('');
+}
+function question(){
+  const q=QS[S.i]; S.tries=0;
+  app.innerHTML = `
+  <section class="screen" style="--tint:${q.tint}">
+    <div class="bar"><div class="step">مکان ${fa(S.i+1)} از ${fa(3)}</div><div class="stars" id="stars" aria-label="ستاره‌های تو">${starsBar()}</div></div>
+    <div class="scene"><span class="scene-emoji" aria-hidden="true">${q.emoji}</span><span class="scene-name">${q.place}</span></div>
+    <h2 class="qtext">${q.q}</h2>
+    <div class="opts" role="group" aria-label="گزینه‌ها">
+      ${S.orders[S.i].map(k=>`<button class="opt" data-k="${k}">${mirrorIcon(k)}<span class="lab">${KINDS[k]}</span></button>`).join('')}
+    </div>
+    <div class="coach">${mascot('happy')}<div class="bubble" id="bubble" aria-live="polite">یه آینه انتخاب کن!</div></div>
+    <div id="reveal"></div>
+    <div class="next-wrap" id="nextWrap"></div>
+  </section>`;
+}
+function final(){
+  const gold = S.results.filter(r=>r==='gold').length;
+  const n = Math.max(1,gold);
+  const t = gold===3 ? ['استاد آینه\u200cها!','هر سه انتخابت از همان اول درست بود. تو واقعاً آینه\u200cشناس شدی!']
+          : gold===2 ? ['کارشناس آینه\u200cها!','خیلی عالی بود! فقط یک مورد را کمی دیرتر پیدا کردی.']
+          : ['دانشمند در حال رشد!','تلاش تو ارزشمند است. یک بار دیگر بازی کن تا ستاره‌های بیشتری بگیری.'];
+  app.innerHTML = `
+  <section class="screen final">
+    ${mascot('cheer','big-mascot')}
+    <div class="stars-big" id="bigStars" aria-label="${fa(n)} ستاره از ${fa(3)}">${[0,1,2].map(()=>star('')).join('')}</div>
+    <h2>${t[0]}</h2>
+    <p class="msg">${t[1]}</p>
+    <div class="learn">
+      <h3>💡 حرفی برای یادگیری</h3>
+      <div class="trio" aria-hidden="true">
+        <div>${mirrorIcon('flat')}تخت</div><div>${mirrorIcon('concave')}فرورفته</div><div>${mirrorIcon('convex')}برآمده</div>
+      </div>
+      <p>قبل از انتخاب آینه، به شکل سطح آن و کاری که از آن انتظار داریم توجه می‌کنیم.</p>
+      <p>آینه تخت برای دیدن تصویر معمولی، آینه فرورفته برای بزرگ‌نمایی بعضی جزئیات نزدیک و آینه برآمده برای مشاهده محدوده وسیع‌تری از محیط مناسب است.</p>
+    </div>
+    <button class="btn" id="again">بازی دوباره</button>
+  </section>`;
+  Snd.fanfare(); confetti(110);
+  const wrap=document.getElementById('bigStars');
+  [...wrap.children].forEach((el,idx)=>{
+    if(idx<n) setTimeout(()=>{ el.classList.add('gold','pop'); Snd.sparkle(); }, 500+idx*550);
+  });
+}
+
+/* ---------- game logic ---------- */
+function setMood(m){ const el=document.querySelector('.coach .mascot-svg'); if(el) el.setAttribute('data-mood',m); }
+function say(text,cls,hint){
+  const b=document.getElementById('bubble'); if(!b) return;
+  b.className='bubble '+(cls||'');
+  b.innerHTML = text + (hint ? `<span class="hint">${hint}</span>` : '');
+}
+function choose(btn){
+  const q=QS[S.i], k=btn.dataset.k;
+  S.tries++;
+  if(k===q.answer){
+    const first = S.tries===1;
+    S.results[S.i] = first ? 'gold' : 'silver';
+    S.streak = first ? S.streak+1 : 0;
+    document.querySelectorAll('.opt').forEach(o=>{ o.disabled=true; if(o!==btn) o.classList.add('dim'); });
+    btn.classList.add('right');
+    setMood('cheer');
+    let msg = pick(PRAISE);
+    msg += first ? ' ستاره طلایی مال توست ⭐' : ' ستاره نقره‌ای مال توست!';
+    if(S.streak>=2) msg += ' پشت سر هم درست! 🔥';
+    say(msg,'good');
+    const st=document.getElementById('stars'); st.innerHTML=starsBar();
+    st.children[S.i].classList.add('pop');
+    Snd.right(); setTimeout(()=>Snd.sparkle(),380); confetti(first?80:45);
+    showReveal(q);
+    const last = S.i===QS.length-1;
+    document.getElementById('nextWrap').innerHTML = `<button class="btn" id="next">${last?'دیدن نتیجه':'مکان بعدی'}</button>`;
+    setTimeout(()=>{ const n=document.getElementById('next'); if(n) n.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'}); },350);
+  } else {
+    btn.disabled=true; btn.classList.add('wrong');
+    setMood('oops');
+    say(pick(OOPS),'bad',q.hint);
+    Snd.wrong();
+  }
+}
+function showReveal(q){
+  const r=document.getElementById('reveal');
+  r.innerHTML = `<div class="reveal"><div class="lens" aria-hidden="true">${q.lens}</div><p>${q.explain}</p></div>`;
+  const el=r.querySelector('.lens-in');
+  el.style.transform=`scale(${el.dataset.from})`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ el.style.transform=`scale(${el.dataset.to})`; }));
+}
+
+/* ---------- events ---------- */
+app.addEventListener('click',e=>{
+  const t=e.target.closest('button'); if(!t) return;
+  Snd.init();
+  if(t.id==='go'){ Snd.click(); Snd.startMusic(); intro(); }
+  else if(t.id==='begin'){ Snd.click(); S=newGame(); question(); }
+  else if(t.classList.contains('opt')){ if(!t.disabled) choose(t); }
+  else if(t.id==='next'){ Snd.click(); if(S.i<QS.length-1){ S.i++; question(); window.scrollTo({top:0}); } else { final(); window.scrollTo({top:0}); } }
+  else if(t.id==='again'){ Snd.click(); S=newGame(); intro(); window.scrollTo({top:0}); }
+});
+
+cover();
+})();
+</script>
+</body>
+</html>
